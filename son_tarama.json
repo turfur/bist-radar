@@ -1,0 +1,50 @@
+{
+ "son_guncelleme": "2026-12-03T00:23:46+03:00",
+ "bar": "2026-12-02",
+ "evren": 622,
+ "veri_gelen": 622,
+ "eksik": 0,
+ "eski_bar": 0,
+ "aykiri_getiri": 1,
+ "yukari": 160,
+ "asagi": 462,
+ "yatay": 0,
+ "tavan": 13,
+ "tavan_isimler": [
+  "AKENR",
+  "ARENA",
+  "ASUZU",
+  "BIENY",
+  "BIGEN",
+  "DSTKF",
+  "GZNMI",
+  "HEDEF",
+  "KFEIN",
+  "PAPIL",
+  "POLHO",
+  "SDTTR",
+  "SMART"
+ ],
+ "radarda": [
+  "SEGMN"
+ ],
+ "model_top3": [
+  {
+   "kod": "HEDEF",
+   "p": 0.12
+  },
+  {
+   "kod": "BIGEN",
+   "p": 0.109
+  },
+  {
+   "kod": "SMART",
+   "p": 0.1042
+  }
+ ],
+ "canli": false,
+ "sonraki_tarama": "2026-12-03T18:30:00+03:00",
+ "uyarilar": [
+  "1 hissede |getiri| > %20 (split/veri kontrolu)"
+ ]
+}
