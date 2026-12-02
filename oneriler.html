@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BIST Radar — Teknik İnceleme &amp; Geliştirme Önerileri</title>
+<style>
+body{background:#0B0E14;color:#e8ecf1;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0 auto;padding:14px;max-width:980px;line-height:1.55}
+a{color:#4FA3F7;text-decoration:none}
+a:hover{text-decoration:underline}
+h2{margin:8px 0 4px;font-size:24px}
+h3{margin:16px 0 8px;color:#F3BA2F;font-size:18px}
+h4{margin:10px 0 6px;color:#4A9EFF;font-size:15px}
+.sub{color:#8892a0;font-size:13px;margin-bottom:12px}
+.nav{margin:4px 0 14px;display:flex;flex-wrap:wrap;gap:8px}
+.btn{display:inline-block;border-radius:999px;padding:7px 14px;font-size:13.5px;font-weight:700;text-decoration:none}
+.btn:hover{text-decoration:none;opacity:.92}
+.btn-home{background:#232c3d;color:#e8ecf1}
+.btn-gold{background:#F3BA2F;color:#0B0E14}
+.btn-green{background:#16C784;color:#0B0E14}
+.btn-blue{background:#4A9EFF;color:#0B0E14}
+.card{background:#131926;border:1px solid #232c3d;border-radius:12px;padding:14px;margin:12px 0}
+.warn{background:#2a2113;border:1px solid #8a6d2f;border-radius:10px;padding:12px;font-size:13.5px;margin:12px 0}
+.bad{background:#2a1315;border:1px solid #EA3943;border-radius:10px;padding:12px;font-size:13.5px;margin:12px 0}
+.good{background:#101c15;border:1px solid #1d5c3a;border-radius:10px;padding:12px;font-size:13.5px;margin:12px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:10px 0}
+.stat{background:#101521;border:1px solid #1c2433;border-radius:10px;padding:10px 12px}
+.stat .k{color:#8892a0;font-size:12px}
+.stat .v{font-size:20px;font-weight:700;font-variant-numeric:tabular-nums;margin-top:2px}
+.up{color:#16C784}.dn{color:#EA3943}.gd{color:#F3BA2F}.bl{color:#4A9EFF}
+table{border-collapse:collapse;width:100%;font-size:13px;margin:8px 0}
+th,td{border-bottom:1px solid #1c2433;padding:8px 10px;text-align:left;vertical-align:top}
+th{color:#8892a0;font-size:12px;font-weight:600;background:#101521}
+td.v{font-variant-numeric:tabular-nums;white-space:nowrap}
+.chip{display:inline-block;background:#1a2233;border:1px solid #2c3a55;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:600}
+.chip.p1{border-color:#EA3943;color:#EA3943}
+.chip.p2{border-color:#F3BA2F;color:#F3BA2F}
+.chip.p3{border-color:#16C784;color:#16C784}
+ul{margin:6px 0 6px 18px;padding:0}
+li{margin:5px 0}
+code{background:#1a2233;border:1px solid #232c3d;border-radius:5px;padding:1px 6px;font-size:12.5px;color:#F3BA2F}
+.foot{color:#8892a0;font-size:12px;margin-top:18px;border-top:1px solid #232c3d;padding-top:10px}
+</style>
+</head>
+<body>
+
+<div class="nav">
+  <a href="index.html" class="btn btn-home">&#8592; Ana Sayfa (BIST Radar)</a>
+  <a href="adaylar.html" class="btn btn-gold">&#127919; Günlük Adaylar</a>
+  <a href="model-matematik.html" class="btn btn-green">&#128202; Model Matematik</a>
+  <a href="aylik-rotasyon.html" class="btn btn-green">&#128200; Aylık Rotasyon</a>
+  <a href="durum.html" class="btn btn-home">&#9881; Sistem Durumu</a>
+</div>
+
+<h2>&#128161; BIST Radar — Sistem İncelemesi ve Geliştirme Önerileri</h2>
+<div class="sub">İnceleme tarihi: <b>03.12.2026</b> &nbsp;|&nbsp; Baz alınan kaynaklar: <code>BIST_Radar.py</code>, <code>KURAL_BELGESI.md</code>, walk-forward raporları (<code>_MODEL_WF_RAPORU.md</code>, <code>_MODEL_KATSAYI_RAPORU.md</code>, <code>_WF_V2_RAPORU.md</code>, <code>_WF_GIRIS_VARYANT.md</code>, <code>_2ARALIK_ANALIZ.md</code>)</div>
+
+<div class="warn">
+  <b>Amaç &amp; Sınır Notu:</b> Bu sayfa mevcut motorun matematiksel, olasılıksal ve tahtacı-izi katmanlarının teknik analizini özetler; mevcut canlı kuralları (16.12 kararı) değiştirmez. Eğitim ve Ar-Ge amaçlıdır, yatırım tavsiyesi değildir.
+</div>
+
+<h3>1. Sistemin Şu An Gerçekte Ne Buluyor? (Ana Teşhis)</h3>
+<div class="grid">
+  <div class="stat"><div class="k">Walk-Forward Tavan Devamı Payı</div><div class="v gd">%99,4</div><div class="k">2.338 / 2.352 seçim sinyal günü tavan</div></div>
+  <div class="stat"><div class="k">Model Top-3 T+1 Açılış Getirisi</div><div class="v dn">-0,10 / -0,14</div><div class="k">3,1 yıl, n=2.352 (uygulanabilir)</div></div>
+  <div class="stat"><div class="k">Ortalama Ertesi Gün Açılış Gap'i</div><div class="v bl">+%2,90 .. +%3,38</div><div class="k">Kenar açılış fiyatına gömülü</div></div>
+  <div class="stat"><div class="k">İlk Tavan Avı Güncel İsabeti</div><div class="v dn">%18</div><div class="k">ilk_tavan_avi.csv (n=153, 3 gün)</div></div>
+</div>
+
+<div class="card">
+  <ul>
+    <li><b>Model ilk tavanı değil, tavan devamını sıralıyor:</b> 8 özellikli lojistik regresyonda en baskın pozitif ağırlıklar <code>x4</code> (günlük getiri) ve <code>x5</code> (bugün tavan). Bu nedenle model "yarın sürpriz ilk tavanı" değil, bugün tavan olmuş hisselerin ertesi gün devam şansını puanlıyor.</li>
+    <li><b>Sıralama gücü var ama ticarete dönüşmüyor:</b> <code>precision@3</code> oranı <b>%30,5 – %33,0</b> (tavan devamı koşullu tabanı %29,0 iken koşullu lift <code>x1,05 – x1,14</code>). Ancak 18:30 taramasından sonra ertesi sabah bu hisseler zaten ortalama <b>+%3 civarı gap</b> ile açıldığı için, 9 farklı T+1 giriş varyantının tamamı negatif sonuç veriyor (<code>-0,10</code> ile <code>-0,89</code> arası).</li>
+    <li><b>RADARDA izleme defteri:</b> Son 17 çözülmüş adayda <code>15 stop / 2 hedef</code>, ortalama <b>-%1,91</b>. Mevcut 18:30 sonrası giriş zamanlaması kârlı kenar üretmiyor.</li>
+  </ul>
+</div>
+
+<h3>2. Kodda ve Matematikte Tespit Edilen Açıklar / Tutarsızlıklar</h3>
+<div class="card">
+  <table>
+    <tr><th>Katman / Fonksiyon</th><th>Tespit Edilen Sorun</th><th>Etkisi</th></tr>
+    <tr>
+      <td><b>Lojistik Top-3</b><br><code>tahmin_hesapla</code></td>
+      <td>Kurallar "tavan günü girilmez" diyor; ancak aday listesi tavan günü hisselerini filtrelemiyor (02.12 top-3: HEDEF, BIGEN, SMART — üçü de tavan).</td>
+      <td><span class="chip p1">Yüksek</span> Kullanıcı ekranında çelişkili aday listesi oluşuyor.</td>
+    </tr>
+    <tr>
+      <td><b>Olasılık Kalibrasyonu</b><br><code>logit_egit / logit_p</code></td>
+      <td>Çıktıdaki <code>P</code> (%10–%12) gerçek olasılık değil (tavan devam tabanı zaten %29,0) ve <code>karnes.csv</code> dilimlerinde monoton artmıyor.</td>
+      <td><span class="chip p2">Orta</span> Skorlar gerçek yüzde olasılık gibi okunabiliyor.</td>
+    </tr>
+    <tr>
+      <td><b>Özellik Çelişkisi</b><br><code>x6 (faz==2), x3 (relvol)</code></td>
+      <td>Katsayı analizinde alım fazı (<code>x6</code>) standardize <b>-0,190</b> ile en büyük negatif ağırlığa sahip; <code>x3</code> de <code>-0,047</code>.</td>
+      <td><span class="chip p2">Orta</span> Doğrusal model, Wyckoff alım fazını cezalandırıyor.</td>
+    </tr>
+    <tr>
+      <td><b>Tahtacı El İzi</b><br><code>elizi_kumeler</code></td>
+      <td>Piyasa günü etkisi (ör. 34 tavanlı gün) kontrol edilmiyor ve Union-Find tek-bağlantılı zincirleme ile 26 hisseli dev kümeler oluşuyor; <code>%72,7</code> eşleşen BIGEN gibi liderler ise <code>%75</code> eşiğinden düşüyor.</td>
+      <td><span class="chip p1">Yüksek</span> Kümeler gürültüyle şişip anlamını kaybediyor.</td>
+    </tr>
+    <tr>
+      <td><b>Zincir &amp; İlk Tavan Avı</b><br><code>zincir_hesapla</code><br><code>ilk_tavan_avi_blok</code></td>
+      <td>1) <code>ilk_tavan_avi_blok</code> içinde yasak liste tek hisseye sabitlenmiş (4 yasaklı kod kullanılmıyor ve <code>INCELEME</code> listesindeki IDGYO adaylara sızmış).<br>2) 45×44 = 1.980 çiftte çoklu test (FDR) düzeltmesi yok; <code>ortak &gt;= 4</code> ile rastgele çiftler elenmiyor.</td>
+      <td><span class="chip p1">Yüksek</span> Sahte pozitifler isabeti %18'e çekiyor.</td>
+    </tr>
+    <tr>
+      <td><b>Yoğunluk &amp; Veri</b><br><code>yogunluk_hesapla</code></td>
+      <td>Tavan sayısı beklentisi <code>clip(0, 30)</code> ile 30'a kırpılıyor (piyasada 34+ tavan görüldü). <code>x7</code> (MUDAVIM) bugünkü listeyi geçmiş 4 yıla geriye dönük uyguluyor.</td>
+      <td><span class="chip p3">Düşük</span> Patlama günlerinde tavan beklentisi baskılanıyor.</td>
+    </tr>
+  </table>
+</div>
+
+<h3>3. Yarın Tavan Adayı Bulmak İçin 5 Somut Geliştirme Önerisi</h3>
+
+<div class="good">
+  <h4>Öneri 1 — Hedefi İkiye Bölün: "Taze İlk Tavan" ve "Uygulanabilir T+1 Hedef"</h4>
+  <ul>
+    <li><b>Taze Tavan Modeli:</b> Eğitim setinden <code>bugun_tavan == 1</code> satırlarını tamamen çıkarıp, yalnızca <b>bugün tavan olmamış</b> hisseler arasında yarın tavan (veya açılıştan <code>&gt;= +%7</code>) yapanları tahmin eden ayrı bir model kurun.</li>
+    <li><b>T+1 İşlem Yapılabilir Etiket:</b> Hedefi kapanıştan kapanışa <code>ret[t+1] &gt;= 9,5</code> yerine doğrudan ertesi gün açılışa göre <code>High[t+1] / Open[t+1] - 1 &gt;= 0,08</code> ve <code>Open[t+1] / Close[t] - 1 &lt;= 0,03</code> olarak tanımlayın. Model açılış gap'ine sıkışmış hisseleri değil, açılıştan sonra tavana gidebilecek hisseleri öğrenir.</li>
+  </ul>
+</div>
+
+<div class="card">
+  <h4>Öneri 2 — Doğrusal Olmayan Model (LightGBM / XGBoost) + "Sessiz Toplama" Özellikleri</h4>
+  <p style="margin:4px 0">8 özellikli düz lojistik regresyon özellikler arası etkileşimleri (ör. <i>"sıkışma + hacim artışı + 6-10 gün önce tavan"</i>) göremez. Ağaç tabanlı modele + olasılık kalibrasyonuna (Platt / Isotonic) şu özellikler eklenebilir:</p>
+  <ul>
+    <li><b>Kapanış Gücü (CLV):</b> <code>(Close - Low) / (High - Low)</code> — tavan kilitlemeden <code>+%4..+%8</code> bandında günün tepesine yakın kapatanları ayırır.</li>
+    <li><b>VCP / Daralma + Hacim Birikimi:</b> <code>ATR(5) / ATR(20) &lt; 0,75</code> iken son 3 günde hacim oranının (<code>rv</code>) yükselmesi (fiyat patlamadan önceki sessiz toplama).</li>
+    <li><b>Göreceli Güç (RS vs XU100):</b> Piyasa genişliğinin çöktüğü günlerde (ör. 2 Aralık'ta yükselen oranı %24,8) düşmeyip pozitif ayrışan hisseler.</li>
+    <li><b>Habercinin Genişletilmesi:</b> Mevcut <code>haberci_blok</code> (6-10 gün önce tavan + dar bant + <code>rv3 &gt;= 1,5</code> + 20g konum <code>&gt;= 0,95</code>) fikri taze 2. dalgaya en yakın katman; sadece 37 müdavim yerine tüm <code>TAHTACI</code> profilli hisselerde walk-forward test edilmelidir.</li>
+  </ul>
+</div>
+
+<div class="card">
+  <h4>Öneri 3 — Piyasa-Ağırlıklı Tahtacı El İzi ve İstatistiksel Zincir</h4>
+  <ul>
+    <li><b>Piyasa-Ağırlıklı Benzerlik (PMI / Hipergeometrik Test):</b> <code>elizi_kumeler</code> içinde her ortak tavan gününe <code>1 / log(1 + N_tavan(gün))</code> ağırlığı verin. 34 tavanlı günde beraber tavan atmak tesadüf olabilir; 5 tavanlı sakin günde beraber tavan atmak gerçek el izidir.</li>
+    <li><b>Kümeleme Düzeltmesi:</b> Union-Find tek-bağlantı zincirlemesi yerine ortalama/tam bağlantı (veya graf topluluk tespiti) kullanarak 26 hisseli dev gürültü kümelerini önleyin.</li>
+    <li><b>Zincirde FDR Filtresi:</b> <code>zincir_hesapla</code>'da 1.980 çift için tek taraflı Fisher/binom p-değeri + Benjamini-Hochberg (FDR) düzeltmesi ve Wilson alt sınırı uygulayın.</li>
+  </ul>
+</div>
+
+<div class="card">
+  <h4>Öneri 4 — Zamanlama Mimarisi (18:30 Duvarını Aşmak)</h4>
+  <p style="margin:4px 0">Kendi <code>_WF_GIRIS_VARYANT.md</code> veriniz 18:30 taramasıyla ertesi sabah açılışta kâr kalmadığını kanıtlamış durumda. Gerçekçi uygulama için iki pencereden biri gerekir:</p>
+  <ul>
+    <li><b>17:45 – 17:55 Seans Sonu Ön Tarama:</b> Henüz tavan kilitlenmemiş (<code>+%4..+%8</code>), <code>rv &gt;= 2,0</code> ve <code>CLV &gt; 0,75</code> olan adayları kapanış öncesi tespit etmek.</li>
+    <li><b>09:55 Eşleşme / 10:00 – 10:15 Açılış Teyidi:</b> Önceki akşamki <code>HABERCI</code> ve <code>RADARDA</code> adayları arasından açılış gap'i küçük (<code>&lt;= +%2</code>) kalıp ilk 15 dakikada anormal hacim yapanları filtrelemek.</li>
+  </ul>
+</div>
+
+<div class="card">
+  <h4>Öneri 5 — Fiyat-Hacim Dışı Katalizör (KAP &amp; VBTS Tedbirleri)</h4>
+  <ul>
+    <li>Günlük OHLCV tek başına ilk tavanı yakalamada doğal bir tavana çarpar. <b>KAP</b> (geri alım, ihale, bedelsiz) ve <b>VBTS</b> (kredili işlem yasağı / brüt takas) durumu eklenirse hem seri kırılma riski daha iyi tahmin edilir hem de taze tavan sinyalleri güçlenir.</li>
+  </ul>
+</div>
+
+<h3>4. Önceliklendirilmiş Uygulama Yol Haritası (16.12 Protokolüne Uygun)</h3>
+<div class="card">
+  <table>
+    <tr><th>Öncelik</th><th>Adım</th><th>Beklenen Katkı</th></tr>
+    <tr><td><span class="chip p1">1. Hızlı</span></td><td><code>ilk_tavan_avi_blok</code> içinde tam yasak kod setini ve <code>INCELEME</code> filtresini uygulamak; <code>yogunluk_hesapla</code> üst sınırını 30'dan 60+'a çıkarmak.</td><td>Veri/kurallarda sıfır sızıntı ve temiz aday listesi.</td></tr>
+    <tr><td><span class="chip p1">2. Hızlı</span></td><td>Canlı kurallara dokunmadan ayrı bir Ar-Ge betiğinde <b>"bugun_tavan == 0" + T+1 açılıştan +%7/+%8</b> hedefiyle walk-forward backtest koşmak.</td><td>Taze ilk tavan için gerçekten uygulanabilir pozitif kenar var mı ölçmek.</td></tr>
+    <tr><td><span class="chip p2">3. Orta</span></td><td><code>elizi_kumeler</code>'i piyasa-ağırlıklı hale getirmek, <code>zincir_hesapla</code>'ya FDR eklemek, <code>haberci_blok</code>'u tüm <code>TAHTACI</code> evreninde test etmek.</td><td>İlk tavan avındaki %18 isabeti anlamlı şekilde yukarı çekmek.</td></tr>
+    <tr><td><span class="chip p3">4. İleri</span></td><td>17:45 seans içi ön tarama veya 10:00-10:15 ilk 15 dk hacim teyidi + KAP/VBTS filtresi bağlamak.</td><td>Açılış gap'ine yenilmeyen gerçek zamanlı giriş disiplini.</td></tr>
+  </table>
+</div>
+
+<div class="foot">
+  BIST Radar · Teknik İnceleme &amp; Öneriler Sayfası · Oluşturulma: 03.12.2026 · Mevcut motor kurallarını değiştirmez, eğitim amaçlıdır.
+</div>
+
+</body>
+</html>
