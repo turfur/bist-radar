@@ -53,61 +53,80 @@ code{background:#1a2233;border:1px solid #232c3d;border-radius:5px;padding:1px 6
 </div>
 
 <h2>&#128161; BIST Radar — Sistem İncelemesi ve Geliştirme Önerileri</h2>
-<div class="sub">İnceleme tarihi: <b>03.12.2026</b> &nbsp;|&nbsp; Baz alınan kaynaklar: <code>BIST_Radar.py</code>, <code>KURAL_BELGESI.md</code>, walk-forward raporları (<code>_MODEL_WF_RAPORU.md</code>, <code>_MODEL_KATSAYI_RAPORU.md</code>, <code>_WF_V2_RAPORU.md</code>, <code>_WF_GIRIS_VARYANT.md</code>, <code>_2ARALIK_ANALIZ.md</code>)</div>
+<div class="sub">İlk inceleme: <b>03.12.2026</b> &nbsp;|&nbsp; <b>Veri: 02.12.2026 kapanışı</b> + 03.12 tek günlük kontrol &nbsp;|&nbsp; Baz alınan kaynaklar: <code>BIST_Radar.py</code>, <code>KURAL_BELGESI.md</code>, walk-forward raporları (<code>_MODEL_WF_RAPORU.md</code>, <code>_MODEL_KATSAYI_RAPORU.md</code>, <code>_WF_V2_RAPORU.md</code>, <code>_WF_GIRIS_VARYANT.md</code>, <code>_2ARALIK_ANALIZ.md</code>)</div>
 
 <div class="warn">
   <b>Amaç &amp; Sınır Notu:</b> Bu sayfa mevcut motorun matematiksel, olasılıksal ve tahtacı-izi katmanlarının teknik analizini özetler; mevcut canlı kuralları (16.12 kararı) değiştirmez. Eğitim ve Ar-Ge amaçlıdır, yatırım tavsiyesi değildir.
 </div>
 
+<div class="good">
+  <b>03.12.2026 güncellemesi — düzeltilenler:</b>
+  <ul>
+    <li>İlk tavan avı isabeti <b>%18 (n=153)</b> → <b>%19,3 (32/166 çözülmüş)</b> olarak güncellendi. Tarihsel CSV'deki IDGYO kaydı silinmedi; yeni taramalar tam filtreli.</li>
+    <li>02.12 Section 5'in <b>03.12 tek günlük sonucu</b> eklendi; eski snapshot tarihsel etiketle korundu.</li>
+    <li>TV genişliği (%24,8) ile tarama evreni genişliği (02.12: 160 yukarı / 462 aşağı / 0 yatay = %25,7) ayrı etiketlendi.</li>
+    <li><code>P</code> için <b>"sıralama skoru, kalibre olasılık değil"</b> notu eklendi.</li>
+    <li>Hızlı veri düzeltmeleri uygulandı: <code>ilk_tavan_avi_blok</code> tam <code>YASAK_KOD</code> + <code>INCELEME_KOD</code> filtresi; <code>yogunluk_hesapla</code> üst sınırı 30 → 60.</li>
+  </ul>
+  Açık kalanlar: top-3 tavan filtresi/model hedefi, P kalibrasyonu, FDR, union-find kümeleme, x7 geriye dönük MUDAVIM, 10:00 intraday verisi.<br>
+  <b>Not:</b> Bu düzeltmeler canlı giriş kuralı değiştirmez; RADARDA canlı giriş 18.11'den beri kapalı.
+</div>
+
 <h3>1. Sistemin Şu An Gerçekte Ne Buluyor? (Ana Teşhis)</h3>
 <div class="grid">
-  <div class="stat"><div class="k">Walk-Forward Tavan Devamı Payı</div><div class="v gd">%99,4</div><div class="k">2.338 / 2.352 seçim sinyal günü tavan</div></div>
+  <div class="stat"><div class="k">Walk-Forward Tavan Devamı Payı</div><div class="v gd">%99,4</div><div class="k">2.338 / 2.352 seçim, sinyal günü tavan</div></div>
   <div class="stat"><div class="k">Model Top-3 T+1 Açılış Getirisi</div><div class="v dn">-0,10 / -0,14</div><div class="k">3,1 yıl, n=2.352 (uygulanabilir)</div></div>
   <div class="stat"><div class="k">Ortalama Ertesi Gün Açılış Gap'i</div><div class="v bl">+%2,90 .. +%3,38</div><div class="k">Kenar açılış fiyatına gömülü</div></div>
-  <div class="stat"><div class="k">İlk Tavan Avı Güncel İsabeti</div><div class="v dn">%18</div><div class="k">ilk_tavan_avi.csv (n=153, 3 gün)</div></div>
+  <div class="stat"><div class="k">İlk Tavan Avı Güncel İsabeti</div><div class="v dn">%19,3</div><div class="k">32/166 çözülmüş (tarihsel CSV; yeni taramalar filtreli)</div></div>
 </div>
 
 <div class="card">
   <ul>
     <li><b>Model ilk tavanı değil, tavan devamını sıralıyor:</b> 8 özellikli lojistik regresyonda en baskın pozitif ağırlıklar <code>x4</code> (günlük getiri) ve <code>x5</code> (bugün tavan). Bu nedenle model "yarın sürpriz ilk tavanı" değil, bugün tavan olmuş hisselerin ertesi gün devam şansını puanlıyor.</li>
     <li><b>Sıralama gücü var ama ticarete dönüşmüyor:</b> <code>precision@3</code> oranı <b>%30,5 – %33,0</b> (tavan devamı koşullu tabanı %29,0 iken koşullu lift <code>x1,05 – x1,14</code>). Ancak 18:30 taramasından sonra ertesi sabah bu hisseler zaten ortalama <b>+%3 civarı gap</b> ile açıldığı için, 9 farklı T+1 giriş varyantının tamamı negatif sonuç veriyor (<code>-0,10</code> ile <code>-0,89</code> arası).</li>
-    <li><b>RADARDA izleme defteri:</b> Son 17 çözülmüş adayda <code>15 stop / 2 hedef</code>, ortalama <b>-%1,91</b>. Mevcut 18:30 sonrası giriş zamanlaması kârlı kenar üretmiyor.</li>
+    <li><b>RADARDA izleme defteri (02.12 itibarıyla):</b> Son 17 çözülmüş adayda <code>15 stop / 2 hedef</code>, ortalama <b>-%1,91</b>; 1 aday (SEGMN) hâlâ bekliyor. Mevcut 18:30 sonrası giriş zamanlaması kârlı kenar üretmiyor.</li>
   </ul>
 </div>
 
 <h3>2. Kodda ve Matematikte Tespit Edilen Açıklar / Tutarsızlıklar</h3>
 <div class="card">
   <table>
-    <tr><th>Katman / Fonksiyon</th><th>Tespit Edilen Sorun</th><th>Etkisi</th></tr>
+    <tr><th>Katman / Fonksiyon</th><th>Tespit Edilen Sorun</th><th>Etkisi</th><th>Durum</th></tr>
     <tr>
       <td><b>Lojistik Top-3</b><br><code>tahmin_hesapla</code></td>
-      <td>Kurallar "tavan günü girilmez" diyor; ancak aday listesi tavan günü hisselerini filtrelemiyor (02.12 top-3: HEDEF, BIGEN, SMART — üçü de tavan).</td>
-      <td><span class="chip p1">Yüksek</span> Kullanıcı ekranında çelişkili aday listesi oluşuyor.</td>
+      <td>Kurallar "tavan günü girilmez" diyor; ancak aday listesi tavan günü hisselerini filtrelemiyor (03.12 top-3: BIGEN, LYDHO, DSTKF — üçü de tavan; DSTKF ayrıca INCELEME'de).</td>
+      <td><span class="chip p1">Yüksek</span> Kullanıcı ekranında çelişkili aday listesi oluşuyor; INCELEME filtresi model top-3'e uygulanmıyor.</td>
+      <td><span class="chip p1">Açık</span><br><span style="color:#8892a0">16.12 model hedefi</span></td>
     </tr>
     <tr>
       <td><b>Olasılık Kalibrasyonu</b><br><code>logit_egit / logit_p</code></td>
-      <td>Çıktıdaki <code>P</code> (%10–%12) gerçek olasılık değil (tavan devam tabanı zaten %29,0) ve <code>karnes.csv</code> dilimlerinde monoton artmıyor.</td>
+      <td>Çıktıdaki <code>P</code> (%10–%12) gerçek olasılık değil; <b>sıralama skoru</b> (tavan devam tabanı zaten %29,0) ve <code>karnes.csv</code> dilimlerinde monoton artmıyor.</td>
       <td><span class="chip p2">Orta</span> Skorlar gerçek yüzde olasılık gibi okunabiliyor.</td>
+      <td><span class="chip p2">Açık</span><br><span style="color:#8892a0">16.12 kalibrasyon</span></td>
     </tr>
     <tr>
       <td><b>Özellik Çelişkisi</b><br><code>x6 (faz==2), x3 (relvol)</code></td>
       <td>Katsayı analizinde alım fazı (<code>x6</code>) standardize <b>-0,190</b> ile en büyük negatif ağırlığa sahip; <code>x3</code> de <code>-0,047</code>.</td>
       <td><span class="chip p2">Orta</span> Doğrusal model, Wyckoff alım fazını cezalandırıyor.</td>
+      <td><span class="chip p2">Açık</span><br><span style="color:#8892a0">model mimarisi</span></td>
     </tr>
     <tr>
       <td><b>Tahtacı El İzi</b><br><code>elizi_kumeler</code></td>
       <td>Piyasa günü etkisi (ör. 34 tavanlı gün) kontrol edilmiyor ve Union-Find tek-bağlantılı zincirleme ile 26 hisseli dev kümeler oluşuyor; <code>%72,7</code> eşleşen BIGEN gibi liderler ise <code>%75</code> eşiğinden düşüyor.</td>
       <td><span class="chip p1">Yüksek</span> Kümeler gürültüyle şişip anlamını kaybediyor.</td>
+      <td><span class="chip p1">Açık</span><br><span style="color:#8892a0">ölçüm/Ar-Ge</span></td>
     </tr>
     <tr>
       <td><b>Zincir &amp; İlk Tavan Avı</b><br><code>zincir_hesapla</code><br><code>ilk_tavan_avi_blok</code></td>
-      <td>1) <code>ilk_tavan_avi_blok</code> içinde yasak liste tek hisseye sabitlenmiş (4 yasaklı kod kullanılmıyor ve <code>INCELEME</code> listesindeki IDGYO adaylara sızmış).<br>2) 45×44 = 1.980 çiftte çoklu test (FDR) düzeltmesi yok; <code>ortak &gt;= 4</code> ile rastgele çiftler elenmiyor.</td>
-      <td><span class="chip p1">Yüksek</span> Sahte pozitifler isabeti %18'e çekiyor.</td>
+      <td>1) <b>03.12'de düzeltildi:</b> <code>ilk_tavan_avi_blok</code> artık tam <code>YASAK_KOD</code> + <code>INCELEME_KOD</code> filtresi kullanıyor; tarihsel CSV'deki IDGYO kaydı silinmedi.<br>2) 45×44 = 1.980 çiftte çoklu test (FDR) düzeltmesi yok; <code>ortak &gt;= 4</code> ile rastgele çiftler elenmiyor.</td>
+      <td><span class="chip p1">Yüksek</span> Yeni avcı adaylarında sızıntı yok; FDR eksikliği ve tarihsel kayıtlar sürüyor (güncel isabet %19,3).</td>
+      <td><span class="chip p2">Kısmen</span><br><span style="color:#8892a0">filtre düzeltildi; FDR açık</span></td>
     </tr>
     <tr>
       <td><b>Yoğunluk &amp; Veri</b><br><code>yogunluk_hesapla</code></td>
-      <td>Tavan sayısı beklentisi <code>clip(0, 30)</code> ile 30'a kırpılıyor (piyasada 34+ tavan görüldü). <code>x7</code> (MUDAVIM) bugünkü listeyi geçmiş 4 yıla geriye dönük uyguluyor.</td>
-      <td><span class="chip p3">Düşük</span> Patlama günlerinde tavan beklentisi baskılanıyor.</td>
+      <td>Tavan sayısı beklentisi <code>clip(0, 30)</code> ile 30'a kırpılıyordu; <b>03.12'de 60'a çıkarıldı</b> (piyasada 34+ tavan görüldü). <code>x7</code> (MUDAVIM) bugünkü listeyi geçmiş 4 yıla geriye dönük uyguluyor.</td>
+      <td><span class="chip p3">Düşük</span> Patlama günlerinde tavan beklentisi artık 60'a kadar; x7 geriye dönük uygulaması sürüyor.</td>
+      <td><span class="chip p2">Kısmen</span><br><span style="color:#8892a0">clip düzeltildi; x7 açık</span></td>
     </tr>
   </table>
 </div>
@@ -128,7 +147,7 @@ code{background:#1a2233;border:1px solid #232c3d;border-radius:5px;padding:1px 6
   <ul>
     <li><b>Kapanış Gücü (CLV):</b> <code>(Close - Low) / (High - Low)</code> — tavan kilitlemeden <code>+%4..+%8</code> bandında günün tepesine yakın kapatanları ayırır.</li>
     <li><b>VCP / Daralma + Hacim Birikimi:</b> <code>ATR(5) / ATR(20) &lt; 0,75</code> iken son 3 günde hacim oranının (<code>rv</code>) yükselmesi (fiyat patlamadan önceki sessiz toplama).</li>
-    <li><b>Göreceli Güç (RS vs XU100):</b> Piyasa genişliğinin çöktüğü günlerde (ör. 2 Aralık'ta yükselen oranı %24,8) düşmeyip pozitif ayrışan hisseler.</li>
+    <li><b>Göreceli Güç (RS vs XU100):</b> Piyasa genişliğinin çöktüğü günlerde (ör. 2 Aralık'ta TV genişliği %24,8; tarama evreni 160/622 = %25,7) düşmeyip pozitif ayrışan hisseler.</li>
     <li><b>Habercinin Genişletilmesi:</b> Mevcut <code>haberci_blok</code> (6-10 gün önce tavan + dar bant + <code>rv3 &gt;= 1,5</code> + 20g konum <code>&gt;= 0,95</code>) fikri taze 2. dalgaya en yakın katman; sadece 37 müdavim yerine tüm <code>TAHTACI</code> profilli hisselerde walk-forward test edilmelidir.</li>
   </ul>
 </div>
@@ -161,17 +180,17 @@ code{background:#1a2233;border:1px solid #232c3d;border-radius:5px;padding:1px 6
 <h3>4. Önceliklendirilmiş Uygulama Yol Haritası (16.12 Protokolüne Uygun)</h3>
 <div class="card">
   <table>
-    <tr><th>Öncelik</th><th>Adım</th><th>Beklenen Katkı</th></tr>
-    <tr><td><span class="chip p1">1. Hızlı</span></td><td><code>ilk_tavan_avi_blok</code> içinde tam yasak kod setini ve <code>INCELEME</code> filtresini uygulamak; <code>yogunluk_hesapla</code> üst sınırını 30'dan 60+'a çıkarmak.</td><td>Veri/kurallarda sıfır sızıntı ve temiz aday listesi.</td></tr>
+    <tr><th>Öncelik</th><th>Adım</th><th>Beklenen / Sağlanan Katkı</th></tr>
+    <tr><td><span class="chip p1">1. Hızlı</span><br><span style="color:#16C784;font-size:12px">03.12 yapıldı</span></td><td><code>ilk_tavan_avi_blok</code> içinde tam yasak kod seti + <code>INCELEME</code> filtresi uygulandı; <code>yogunluk_hesapla</code> üst sınırı 30'dan 60'a çıkarıldı.</td><td>Yeni avcı adaylarında YASAK/INCELEME sızıntısı yok; tarihsel CSV korunuyor.</td></tr>
     <tr><td><span class="chip p1">2. Hızlı</span></td><td>Canlı kurallara dokunmadan ayrı bir Ar-Ge betiğinde <b>"bugun_tavan == 0" + T+1 açılıştan +%7/+%8</b> hedefiyle walk-forward backtest koşmak.</td><td>Taze ilk tavan için gerçekten uygulanabilir pozitif kenar var mı ölçmek.</td></tr>
-    <tr><td><span class="chip p2">3. Orta</span></td><td><code>elizi_kumeler</code>'i piyasa-ağırlıklı hale getirmek, <code>zincir_hesapla</code>'ya FDR eklemek, <code>haberci_blok</code>'u tüm <code>TAHTACI</code> evreninde test etmek.</td><td>İlk tavan avındaki %18 isabeti anlamlı şekilde yukarı çekmek.</td></tr>
-    <tr><td><span class="chip p3">4. İleri</span></td><td>17:45 seans içi ön tarama veya 10:00-10:15 ilk 15 dk hacim teyidi + KAP/VBTS filtresi bağlamak.</td><td>Açılış gap'ine yenilmeyen gerçek zamanlı giriş disiplini.</td></tr>
+    <tr><td><span class="chip p2">3. Orta</span></td><td><code>elizi_kumeler</code>'i piyasa-ağırlıklı hale getirmek, <code>zincir_hesapla</code>'ya FDR eklemek, <code>haberci_blok</code>'u tüm <code>TAHTACI</code> evreninde test etmek.</td><td>İlk tavan avındaki %19,3 isabeti anlamlı şekilde yukarı çekmek.</td></tr>
+    <tr><td><span class="chip p3">4. İleri</span></td><td>17:45 seans içi ön tarama veya 10:00-10:15 ilk 15 dk hacim teyidi + KAP/VBTS filtresi bağlamak.<br><span style="color:#8892a0">10:00 intraday verisi şu an arşivde yok; retro test 16.12 öncesi mümkün değil.</span></td><td>Açılış gap'ine yenilmeyen gerçek zamanlı giriş disiplini.</td></tr>
   </table>
 </div>
 
-<h3>5. 02.12.2026 Nicel Süzgeç — Taze Kırılım &amp; Sessiz Toplama Adayları</h3>
+<h3>5. 02.12.2026 Nicel Süzgeç — Tarihsel Snapshot (Taze Kırılım &amp; Sessiz Toplama)</h3>
 <div class="warn">
-  <b>Filtre Kriteri (<code>iz_kayit.csv</code> + <code>bist_radar.html</code>, 02.12.2026 kapanışı):</b> Bugün tavan kilitlenmemiş (<code>deg &lt; %9,5</code>), piyasa genişliği <code>%24,8</code>'e düşerken pozitif ayrışmış, hacim <code>rv &gt;= 1,5</code> ve kapanışı ağırlıklı ortalama fiyatın (<b>AOF</b>) üstünde kalmış hisseler. Yatırım tavsiyesi değildir; yalnızca veri süzgecidir.
+  <b>Filtre Kriteri (<code>iz_kayit.csv</code> + <code>bist_radar.html</code>, 02.12.2026 kapanışı):</b> Bugün tavan kilitlenmemiş (<code>deg &lt; %9,5</code>), TV genişliği <code>%24,8</code> (tarama evreni: 160 yukarı / 622 = %25,7) iken pozitif ayrışmış, hacim <code>rv &gt;= 1,5</code> ve kapanışı ağırlıklı ortalama fiyatın (<b>AOF</b>) üstünde kalmış hisseler. <b>Bu bölüm 02.12 tarihli snapshot'tır; güncel aday listesi değildir.</b> Yatırım tavsiyesi değildir; yalnızca veri süzgecidir.
 </div>
 
 <div class="good">
@@ -210,8 +229,37 @@ code{background:#1a2233;border:1px solid #232c3d;border-radius:5px;padding:1px 6
   </ul>
 </div>
 
+<div class="card">
+  <h4>D) 03.12 Tek Günlük Kontrol — 02.12 Snapshot Ne Yaptı?</h4>
+  <p style="margin:4px 0"><b>Yöntem:</b> 02.12 Section 5'teki 12 ismin 03.12 kapanış getirisi (kapanıştan kapanışa, <code>iz_kayit.csv</code>). Tek gün ve küçük örnek; istatistiksel hüküm değil, yalnızca snapshot'ın güncelliğini test eder.</p>
+  <table>
+    <tr><th>Kod</th><th>03.12 getirisi</th><th>Kısa not</th></tr>
+    <tr><td colspan="3"><b>A) Taze kırılım / sessiz toplama — 0/4 pozitif, ortalama -%1,43</b></td></tr>
+    <tr><td class="v"><b>MHRGY</b></td><td class="v dn">-%1,44</td><td>5 günlük yükseliş serisi kırıldı.</td></tr>
+    <tr><td class="v"><b>SEGMN</b></td><td class="v dn">-%0,61</td><td>RADARDA adayı; 5 günlük penceresi sürüyor (bekliyor).</td></tr>
+    <tr><td class="v"><b>EPLAS</b></td><td class="v dn">-%1,27</td><td>Sessiz toplama tezi tek günde teyit edilmedi.</td></tr>
+    <tr><td class="v"><b>MZHLD</b></td><td class="v dn">-%2,40</td><td>3x hacim fiyata dönmedi.</td></tr>
+    <tr><td colspan="3"><b>B) Dikkat / tuzak filtresi — 2/4 pozitif, ortalama -%0,45</b></td></tr>
+    <tr><td class="v"><b>PRDGS</b></td><td class="v up">+%0,79</td><td>Tuzak uyarısına rağmen hafif artı.</td></tr>
+    <tr><td class="v"><b>PKENT</b></td><td class="v dn">-%6,25</td><td>AOF altı satış tezi doğrulandı.</td></tr>
+    <tr><td class="v"><b>BRMEN</b></td><td class="v dn">-%6,24</td><td>Düşük rv uyarısı doğrulandı.</td></tr>
+    <tr><td class="v"><b>LYDHO</b></td><td class="v up">+%9,92</td><td>En çok uyarılan isim tavan oldu; tek günlük karşı örnek.</td></tr>
+    <tr><td colspan="3"><b>C) Tavan devam — 1/4 pozitif, ortalama -%3,08</b></td></tr>
+    <tr><td class="v"><b>HEDEF</b></td><td class="v dn">-%4,94</td><td>Tavan devamı gelmedi.</td></tr>
+    <tr><td class="v"><b>BIGEN</b></td><td class="v up">+%9,96</td><td>Tek güçlü devam; 2. tavan.</td></tr>
+    <tr><td class="v"><b>BIENY</b></td><td class="v dn">-%7,36</td><td>Tavan devamı gelmedi.</td></tr>
+    <tr><td class="v"><b>SMART</b></td><td class="v dn">-%9,96</td><td>IZLI/boşaltım riski gerçekleşti.</td></tr>
+  </table>
+  <p style="margin:4px 0"><b>Toplam:</b> 12 isimden 3'ü pozitif (PRDGS +%0,79, LYDHO +%9,92, BIGEN +%9,96), 9'u negatif; ortalama <b>-%1,65</b>. En güçlü yükseliş, "BOSALTIM" diye uyarılan LYDHO'da; en büyük düşüşler C grubunda. Tek günlük kontrol, Section 5'in güncel aday listesi değil 02.12 snapshot'ı olduğunu gösterir; 12 isim üzerinden model/strateji hükmü çıkarılamaz.</p>
+</div>
+
+<div class="card">
+  <h4>03.12 Aynı Filtre — Yeni Snapshot (Aday Değil, İzleme)</h4>
+  <p style="margin:4px 0">02.12 filtresi 03.12 kapanışına uygulandığında iki isim öne çıkıyor: <b>ETILR</b> (5,42 TL, +%8,40, <code>rv 3,75</code>, kapanış AOF üstünde) ve <b>RNPOL</b> (2,36 TL, +%5,83, <code>rv 1,69</code>, kapanış AOF üstünde). İkisi de <code>IZLE</code> statüsünde; RADARDA canlı giriş kapalı. 03.12 tarama genişliği 144 yukarı / 458 aşağı / 20 yatay (%23,2 yükselen). 4.12 getirisi henüz yok; bu bir performans iddiası değildir.</p>
+</div>
+
 <div class="foot">
-  BIST Radar · Teknik İnceleme &amp; Öneriler Sayfası · Güncelleme: 03.12.2026 · Mevcut motor kurallarını değiştirmez, eğitim amaçlıdır.
+  BIST Radar · Teknik İnceleme &amp; Öneriler Sayfası · Güncelleme: 03.12.2026 · Veri: 02.12 kapanışı + 03.12 tek günlük kontrol · Mevcut motor kurallarını değiştirmez, eğitim amaçlıdır.
 </div>
 
 </body>
