@@ -1,49 +1,49 @@
 {
- "son_guncelleme": "2026-12-03T00:23:46+03:00",
- "bar": "2026-12-02",
+ "son_guncelleme": "2026-12-03T21:24:17+03:00",
+ "bar": "2026-12-03",
  "evren": 622,
  "veri_gelen": 622,
  "eksik": 0,
  "eski_bar": 0,
  "aykiri_getiri": 1,
- "yukari": 160,
- "asagi": 462,
- "yatay": 0,
- "tavan": 13,
+ "yukari": 144,
+ "asagi": 458,
+ "yatay": 20,
+ "tavan": 15,
  "tavan_isimler": [
-  "AKENR",
-  "ARENA",
-  "ASUZU",
-  "BIENY",
+  "ANELE",
   "BIGEN",
+  "BULGS",
+  "CASA",
   "DSTKF",
-  "GZNMI",
-  "HEDEF",
-  "KFEIN",
-  "PAPIL",
+  "GOLDA",
+  "KNFRT",
+  "KTLEV",
+  "LYDHO",
+  "LYDYE",
+  "PASEU",
   "POLHO",
-  "SDTTR",
-  "SMART"
+  "PRKAB",
+  "UFUK",
+  "ZERGY"
  ],
- "radarda": [
-  "SEGMN"
- ],
+ "radarda": [],
  "model_top3": [
   {
-   "kod": "HEDEF",
-   "p": 0.12
-  },
-  {
    "kod": "BIGEN",
-   "p": 0.109
+   "p": 0.1095
   },
   {
-   "kod": "SMART",
-   "p": 0.1042
+   "kod": "LYDHO",
+   "p": 0.1069
+  },
+  {
+   "kod": "DSTKF",
+   "p": 0.106
   }
  ],
  "canli": false,
- "sonraki_tarama": "2026-12-03T18:30:00+03:00",
+ "sonraki_tarama": "2026-12-04T18:30:00+03:00",
  "uyarilar": [
   "1 hissede |getiri| > %20 (split/veri kontrolu)"
  ]
