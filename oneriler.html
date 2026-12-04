@@ -53,7 +53,7 @@ code{background:#1a2233;border:1px solid #232c3d;border-radius:5px;padding:1px 6
 </div>
 
 <h2>&#128161; BIST Radar — Sistem İncelemesi ve Geliştirme Önerileri</h2>
-<div class="sub">İlk inceleme: <b>03.12.2026</b> &nbsp;|&nbsp; <b>Veri: 02.12.2026 kapanışı</b> + 03.12 tek günlük kontrol &nbsp;|&nbsp; Baz alınan kaynaklar: <code>BIST_Radar.py</code>, <code>KURAL_BELGESI.md</code>, walk-forward raporları (<code>_MODEL_WF_RAPORU.md</code>, <code>_MODEL_KATSAYI_RAPORU.md</code>, <code>_WF_V2_RAPORU.md</code>, <code>_WF_GIRIS_VARYANT.md</code>, <code>_2ARALIK_ANALIZ.md</code>)</div>
+<div class="sub">İlk inceleme: <b>03.12.2026</b> &nbsp;|&nbsp; <b>Veri: 02.12.2026 kapanışı</b> + 03.12 ve 04.12 tek günlük kontrol &nbsp;|&nbsp; Baz alınan kaynaklar: <code>BIST_Radar.py</code>, <code>KURAL_BELGESI.md</code>, walk-forward raporları (<code>_MODEL_WF_RAPORU.md</code>, <code>_MODEL_KATSAYI_RAPORU.md</code>, <code>_WF_V2_RAPORU.md</code>, <code>_WF_GIRIS_VARYANT.md</code>, <code>_2ARALIK_ANALIZ.md</code>)</div>
 
 <div class="warn">
   <b>Amaç &amp; Sınır Notu:</b> Bu sayfa mevcut motorun matematiksel, olasılıksal ve tahtacı-izi katmanlarının teknik analizini özetler; mevcut canlı kuralları (16.12 kararı) değiştirmez. Eğitim ve Ar-Ge amaçlıdır, yatırım tavsiyesi değildir.
@@ -70,6 +70,16 @@ code{background:#1a2233;border:1px solid #232c3d;border-radius:5px;padding:1px 6
   </ul>
   Açık kalanlar: top-3 tavan filtresi/model hedefi, P kalibrasyonu, FDR, union-find kümeleme, x7 geriye dönük MUDAVIM, 10:00 intraday verisi.<br>
   <b>Not:</b> Bu düzeltmeler canlı giriş kuralı değiştirmez; RADARDA canlı giriş 18.11'den beri kapalı.
+</div>
+
+<div class="good">
+  <b>04.12.2026 güncellemesi — ölçüm eklendi:</b>
+  <ul>
+    <li>Section 5'e <b>04.12 tek günlük kontrolü</b> eklendi (02.12 snapshot'ındaki aynı 12 isim): <b>3/12 pozitif, ortalama -%2,61</b>. 03.12 kontrolü de 3/12 pozitif ve -%1,65 idi.</li>
+    <li>03.12 aynı filtre isimlerinin 04.12 sonucu: <b>ETILR -%6,09</b>, <b>RNPOL +%2,97</b>. 04.12 tarama genişliği <b>187 yukarı / 395 aşağı / 40 yatay</b> (%30,1 yükselen).</li>
+    <li>Sayfanın kapsamı değişmedi: <b>hâlâ 02.12 tarihli snapshot + tek günlük kontrollerdir</b>; güncel aday listesi değildir.</li>
+  </ul>
+  <b>Not:</b> Bu ek canlı giriş kuralı değiştirmez; RADARDA canlı giriş 18.11'den beri kapalı, 16.12 kararı bekleniyor.
 </div>
 
 <h3>1. Sistemin Şu An Gerçekte Ne Buluyor? (Ana Teşhis)</h3>
@@ -254,12 +264,36 @@ code{background:#1a2233;border:1px solid #232c3d;border-radius:5px;padding:1px 6
 </div>
 
 <div class="card">
+  <h4>E) 04.12 Tek Günlük Kontrol — Aynı 12 İsim</h4>
+  <p style="margin:4px 0"><b>Yöntem:</b> 02.12 Section 5'teki 12 ismin 04.12 kapanış getirisi (kapanıştan kapanışa, <code>iz_kayit.csv</code>). 03.12 ve 04.12 sonuçları ayrı ayrı tek günlerdir; yığılı toplam değildir. Tek gün ve küçük örnek; istatistiksel hüküm değil, yalnızca snapshot'ın güncelliğini test eder.</p>
+  <table>
+    <tr><th>Kod</th><th>04.12 getirisi</th><th>Kısa not</th></tr>
+    <tr><td colspan="3"><b>A) Taze kırılım / sessiz toplama — 1/4 pozitif, ortalama -%1,64</b></td></tr>
+    <tr><td class="v"><b>MHRGY</b></td><td class="v up">+%6,83</td><td>03.12 kaybını geri aldı; 20g zirvesinde.</td></tr>
+    <tr><td class="v"><b>SEGMN</b></td><td class="v dn">-%1,29</td><td>RADARDA bekleme sürdü; yatay.</td></tr>
+    <tr><td class="v"><b>EPLAS</b></td><td class="v dn">-%9,91</td><td>Sessiz toplama tezi tabana döndü.</td></tr>
+    <tr><td class="v"><b>MZHLD</b></td><td class="v dn">-%2,19</td><td>Düşüş ikinci gün de sürdü.</td></tr>
+    <tr><td colspan="3"><b>B) Dikkat / tuzak filtresi — 1/4 pozitif, ortalama -%3,29</b></td></tr>
+    <tr><td class="v"><b>PRDGS</b></td><td class="v dn">-%4,70</td><td>AOF altı satış tezi sürdü.</td></tr>
+    <tr><td class="v"><b>PKENT</b></td><td class="v dn">-%3,86</td><td>İkinci gün de negatif.</td></tr>
+    <tr><td class="v"><b>BRMEN</b></td><td class="v up">+%2,02</td><td>Düşük <code>rv</code>'ye rağmen artıda kapandı.</td></tr>
+    <tr><td class="v"><b>LYDHO</b></td><td class="v dn">-%6,61</td><td>03.12 tavanı geri verdi; "BOSALTIM" uyarısı doğru yönde.</td></tr>
+    <tr><td colspan="3"><b>C) Tavan devam — 1/4 pozitif, ortalama -%2,89</b></td></tr>
+    <tr><td class="v"><b>HEDEF</b></td><td class="v dn">-%9,98</td><td>Tabana döndü.</td></tr>
+    <tr><td class="v"><b>BIGEN</b></td><td class="v up">+%9,98</td><td>Tek güçlü devam; iki gün üst üste artı.</td></tr>
+    <tr><td class="v"><b>BIENY</b></td><td class="v dn">-%7,60</td><td>Devam gelmedi.</td></tr>
+    <tr><td class="v"><b>SMART</b></td><td class="v dn">-%3,96</td><td>Boşaltım sürüyor.</td></tr>
+  </table>
+  <p style="margin:4px 0"><b>Toplam:</b> 12 isimden 3'ü pozitif (MHRGY +%6,83, BRMEN +%2,02, BIGEN +%9,98), 9'u negatif; ortalama <b>-%2,61</b>. En büyük düşüşler yine C grubunda (HEDEF taban, BIENY -%7,60) ve EPLAS'ta (-%9,91). 03.12 kontrolü (-%1,65) ile 04.12 kontrolü (-%2,61) tek tek negatif. Tek günlük iki kontrol de snapshot'ın <b>güncel aday listesi değil, 02.12 tarihli tarihsel kayıt</b> olduğunu gösterir; 12 isim üzerinden model/strateji hükmü çıkarılamaz.</p>
+</div>
+
+<div class="card">
   <h4>03.12 Aynı Filtre — Yeni Snapshot (Aday Değil, İzleme)</h4>
-  <p style="margin:4px 0">02.12 filtresi 03.12 kapanışına uygulandığında iki isim öne çıkıyor: <b>ETILR</b> (5,42 TL, +%8,40, <code>rv 3,75</code>, kapanış AOF üstünde) ve <b>RNPOL</b> (2,36 TL, +%5,83, <code>rv 1,69</code>, kapanış AOF üstünde). İkisi de <code>IZLE</code> statüsünde; RADARDA canlı giriş kapalı. 03.12 tarama genişliği 144 yukarı / 458 aşağı / 20 yatay (%23,2 yükselen). 4.12 getirisi henüz yok; bu bir performans iddiası değildir.</p>
+  <p style="margin:4px 0">02.12 filtresi 03.12 kapanışına uygulandığında iki isim öne çıkıyor: <b>ETILR</b> (5,42 TL, +%8,40, <code>rv 3,75</code>, kapanış AOF üstünde) ve <b>RNPOL</b> (2,36 TL, +%5,83, <code>rv 1,69</code>, kapanış AOF üstünde). İkisi de <code>IZLE</code> statüsünde; RADARDA canlı giriş kapalı. 03.12 tarama genişliği 144 yukarı / 458 aşağı / 20 yatay (%23,2 yükselen). <b>04.12 sonucu: ETILR -%6,09, RNPOL +%2,97</b> — iki isim de ayrılamadı. 04.12 tarama genişliği 187 yukarı / 395 aşağı / 40 yatay (%30,1 yükselen). Bu bir performans iddiası değildir.</p>
 </div>
 
 <div class="foot">
-  BIST Radar · Teknik İnceleme &amp; Öneriler Sayfası · Güncelleme: 03.12.2026 · Veri: 02.12 kapanışı + 03.12 tek günlük kontrol · Mevcut motor kurallarını değiştirmez, eğitim amaçlıdır.
+  BIST Radar · Teknik İnceleme &amp; Öneriler Sayfası · Güncelleme: 04.12.2026 · Veri: 02.12 kapanışı + 03.12 ve 04.12 tek günlük kontrol · Mevcut motor kurallarını değiştirmez, eğitim amaçlıdır.
 </div>
 
 </body>
