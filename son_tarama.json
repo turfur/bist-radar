@@ -1,14 +1,14 @@
 {
- "son_guncelleme": "2026-12-04T22:59:53+03:00",
+ "son_guncelleme": "2026-12-05T21:42:55+03:00",
  "bar": "2026-12-04",
  "evren": 622,
  "veri_gelen": 622,
  "eksik": 0,
  "eski_bar": 0,
- "aykiri_getiri": 1,
+ "aykiri_getiri": 0,
  "yukari": 187,
- "asagi": 395,
- "yatay": 40,
+ "asagi": 393,
+ "yatay": 42,
  "tavan": 16,
  "tavan_isimler": [
   "ACSEL",
@@ -45,7 +45,5 @@
  ],
  "canli": false,
  "sonraki_tarama": "2026-12-07T18:30:00+03:00",
- "uyarilar": [
-  "1 hissede |getiri| > %20 (split/veri kontrolu)"
- ]
+ "uyarilar": []
 }
