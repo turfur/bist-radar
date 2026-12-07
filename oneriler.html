@@ -53,7 +53,7 @@ code{background:#1a2233;border:1px solid #232c3d;border-radius:5px;padding:1px 6
 </div>
 
 <h2>&#128161; BIST Radar — Sistem İncelemesi ve Geliştirme Önerileri</h2>
-<div class="sub">İlk inceleme: <b>03.12.2026</b> &nbsp;|&nbsp; <b>Veri: 02.12.2026 kapanışı</b> + 03.12 ve 04.12 tek günlük kontrol &nbsp;|&nbsp; Baz alınan kaynaklar: <code>BIST_Radar.py</code>, <code>KURAL_BELGESI.md</code>, walk-forward raporları (<code>_MODEL_WF_RAPORU.md</code>, <code>_MODEL_KATSAYI_RAPORU.md</code>, <code>_WF_V2_RAPORU.md</code>, <code>_WF_GIRIS_VARYANT.md</code>, <code>_2ARALIK_ANALIZ.md</code>)</div>
+<div class="sub">İlk inceleme: <b>03.12.2026</b> &nbsp;|&nbsp; <b>Veri: 02.12.2026 kapanışı</b> + 03.12, 04.12 ve 07.12 tek günlük kontrol &nbsp;|&nbsp; Baz alınan kaynaklar: <code>BIST_Radar.py</code>, <code>KURAL_BELGESI.md</code>, walk-forward raporları (<code>_MODEL_WF_RAPORU.md</code>, <code>_MODEL_KATSAYI_RAPORU.md</code>, <code>_WF_V2_RAPORU.md</code>, <code>_WF_GIRIS_VARYANT.md</code>, <code>_2ARALIK_ANALIZ.md</code>)</div>
 
 <div class="warn">
   <b>Amaç &amp; Sınır Notu:</b> Bu sayfa mevcut motorun matematiksel, olasılıksal ve tahtacı-izi katmanlarının teknik analizini özetler; mevcut canlı kuralları (16.12 kararı) değiştirmez. Eğitim ve Ar-Ge amaçlıdır, yatırım tavsiyesi değildir.
@@ -77,6 +77,18 @@ code{background:#1a2233;border:1px solid #232c3d;border-radius:5px;padding:1px 6
   <ul>
     <li>Section 5'e <b>04.12 tek günlük kontrolü</b> eklendi (02.12 snapshot'ındaki aynı 12 isim): <b>3/12 pozitif, ortalama -%2,61</b>. 03.12 kontrolü de 3/12 pozitif ve -%1,65 idi.</li>
     <li>03.12 aynı filtre isimlerinin 04.12 sonucu: <b>ETILR -%6,09</b>, <b>RNPOL +%2,97</b>. 04.12 tarama genişliği <b>187 yukarı / 395 aşağı / 40 yatay</b> (%30,1 yükselen).</li>
+    <li>Sayfanın kapsamı değişmedi: <b>hâlâ 02.12 tarihli snapshot + tek günlük kontrollerdir</b>; güncel aday listesi değildir.</li>
+  </ul>
+  <b>Not:</b> Bu ek canlı giriş kuralı değiştirmez; RADARDA canlı giriş 18.11'den beri kapalı, 16.12 kararı bekleniyor.
+</div>
+
+<div class="good">
+  <b>07.12.2026 güncellemesi — kontrol sürüyor:</b>
+  <ul>
+    <li>Section 5'e <b>F) 07.12 tek günlük kontrolü</b> eklendi (aynı 12 isim): <b>3/12 pozitif, ortalama -%2,40</b>. Üç kontrol yan yana: 03.12 -%1,65 → 04.12 -%2,61 → 07.12 -%2,40 — <b>üçü de negatif</b>.</li>
+    <li><b>B grubu (AOF altı / düşük rv tuzakları) üç kontrolde de en kötü grup</b> (07.12: -%7,49, BRMEN ve LYDHO taban). Filtre doğru yönde uyarı veriyor.</li>
+    <li><b>C grubu (tavan devam) tek istisna BIGEN dışında kaybettirdi</b> — ana teşhis ("tavan devamı sıralıyor ama ticarete dönüşmüyor") üçüncü gün üst üste doğrulandı. BIGEN üç kontrolde de artıda (tek isimli istisna).</li>
+    <li>07.12 sert düşüş günüydü: XU100 -%2,11, 69 yukarı / 551 aşağı / 2 yatay, 13 tavan + 20 taban. <b>Genişlik sayıları <code>gunluk_ozet.csv</code> (69/551/2) ile <code>iz_kayit.csv</code> (68/545/9) arasında küçük fark gösteriyor — kaynağı henüz bulamadım, açık kalem.</b></li>
     <li>Sayfanın kapsamı değişmedi: <b>hâlâ 02.12 tarihli snapshot + tek günlük kontrollerdir</b>; güncel aday listesi değildir.</li>
   </ul>
   <b>Not:</b> Bu ek canlı giriş kuralı değiştirmez; RADARDA canlı giriş 18.11'den beri kapalı, 16.12 kararı bekleniyor.
@@ -288,12 +300,39 @@ code{background:#1a2233;border:1px solid #232c3d;border-radius:5px;padding:1px 6
 </div>
 
 <div class="card">
+  <h4>F) 07.12 Tek Günlük Kontrol — Aynı 12 İsim</h4>
+  <p style="margin:4px 0"><b>Yöntem:</b> 02.12 Section 5'teki 12 ismin 07.12 kapanış getirisi (kapanıştan kapanışa, <code>iz_kayit.csv</code>). 03.12, 04.12 ve 07.12 sonuçları ayrı ayrı tek günlerdir; yığılı toplam değildir. 05–06.12 hafta sonu olduğu için bir sonraki işlem günü 07.12'dir. Tek gün ve küçük örnek; istatistiksel hüküm değil, yalnızca snapshot'ın güncelliğini test eder.</p>
+  <div class="warn"><b>07.12 sert düşüş günüydü:</b> XU100 -%2,11 (10.692,4), genişlik 69 yukarı / 551 aşağı / 2 yatay, 13 tavan ve 20 taban aynı gün. Grup ortalamaları bu günün koşullarını yansıtır; gün koşullarından arındırılmış hüküm çıkarılmaz.</div>
+  <table>
+    <tr><th>Kod</th><th>07.12 getirisi</th><th>Kısa not</th></tr>
+    <tr><td colspan="3"><b>A) Taze kırılım / sessiz toplama — 2/4 pozitif, ortalama +%1,77</b></td></tr>
+    <tr><td class="v"><b>MHRGY</b></td><td class="v dn">-%5,48</td><td>04.12'deki +%6,83 geri verildi.</td></tr>
+    <tr><td class="v"><b>SEGMN</b></td><td class="v dn">-%7,18</td><td>Üçüncü gün de düşüş; RADARDA bekleme sonlanmadı.</td></tr>
+    <tr><td class="v"><b>EPLAS</b></td><td class="v up">+%9,98 TAVAN</td><td>04.12 tabanından (-%9,91) doğrudan tavana — iki uclu isim.</td></tr>
+    <tr><td class="v"><b>MZHLD</b></td><td class="v up">+%9,78 TAVAN</td><td>04.12'deki düşüş kırıldı; tavan listesinde.</td></tr>
+    <tr><td colspan="3"><b>B) Dikkat / tuzak filtresi — 0/4 pozitif, ortalama -%7,49</b></td></tr>
+    <tr><td class="v"><b>PRDGS</b></td><td class="v dn">-%7,40</td><td>AOF altı satış tezi üçüncü gün de doğru.</td></tr>
+    <tr><td class="v"><b>PKENT</b></td><td class="v dn">-%3,10</td><td>Üçüncü gün de negatif.</td></tr>
+    <tr><td class="v"><b>BRMEN</b></td><td class="v dn">-%9,88 TABAN</td><td>"Düşük rv" uyarısı sonunda gerçekleşti.</td></tr>
+    <tr><td class="v"><b>LYDHO</b></td><td class="v dn">-%9,58 TABAN</td><td>03.12 tavanının tamamı iki günde geri verildi.</td></tr>
+    <tr><td colspan="3"><b>C) Tavan devam — 1/4 pozitif, ortalama -%1,49</b></td></tr>
+    <tr><td class="v"><b>HEDEF</b></td><td class="v dn">-%9,70 TABAN</td><td>04.12'den sonra ikinci kez limit aşağı; devam tezi çöktü.</td></tr>
+    <tr><td class="v"><b>BIGEN</b></td><td class="v up">+%9,96 TAVAN</td><td>Üç kontrolde de artıda olan tek isim (03.12 +%9,96, 04.12 +%9,98, 07.12 +%9,96).</td></tr>
+    <tr><td class="v"><b>BIENY</b></td><td class="v dn">-%5,56</td><td>Devam gelmedi; üç kontrolde de negatif.</td></tr>
+    <tr><td class="v"><b>SMART</b></td><td class="v dn">-%0,68</td><td>Boşaltım yavaşladı ama pozitife dönmedi.</td></tr>
+  </table>
+  <p style="margin:4px 0"><b>Toplam:</b> 12 isimden 3'ü pozitif (EPLAS +%9,98, MZHLD +%9,78, BIGEN +%9,96), 9'u negatif; ortalama <b>-%2,40</b>. Üç tek günlük kontrol yan yana: <b>03.12 -%1,65 → 04.12 -%2,61 → 07.12 -%2,40</b> — üçü de negatif, hiçbiri tek başına hüküm değil.</p>
+  <p style="margin:4px 0"><b>Gözlem (kural değil, teşhis):</b> B grubu (AOF altı / düşük rv tuzakları) üç kontrolde de en kötü grup oldu (03.12 -%0,45, 04.12 -%3,29, <b>07.12 -%7,49</b>) — filtre doğru yönde uyarı veriyor. C grubu (tavan devam) ise tek güçlü devam olan BIGEN dışında üç kontrolde de kaybettirdi; <b>bu, sayfanın ana teşhisini ("tavan devamı sıralıyor ama ticarete dönüşmüyor") üçüncü gün üst üste doğruluyor.</b> BIGEN'in üç artısı tek isimli istisna, grup sonucu değil.</p>
+  <p style="margin:4px 0"><b>Kapsam:</b> Bu bölüm 02.12 tarihli snapshot'ın 07.12 kontrolüdür; <b>güncel aday listesi değildir</b>. 12 isim üzerinden model/strateji hükmü çıkarılamaz. RADARDA canlı giriş 18.11'den beri kapalıdır; 16.12 kararı beklenmektedir. Yatırım tavsiyesi değildir.</p>
+</div>
+
+<div class="card">
   <h4>03.12 Aynı Filtre — Yeni Snapshot (Aday Değil, İzleme)</h4>
   <p style="margin:4px 0">02.12 filtresi 03.12 kapanışına uygulandığında iki isim öne çıkıyor: <b>ETILR</b> (5,42 TL, +%8,40, <code>rv 3,75</code>, kapanış AOF üstünde) ve <b>RNPOL</b> (2,36 TL, +%5,83, <code>rv 1,69</code>, kapanış AOF üstünde). İkisi de <code>IZLE</code> statüsünde; RADARDA canlı giriş kapalı. 03.12 tarama genişliği 144 yukarı / 458 aşağı / 20 yatay (%23,2 yükselen). <b>04.12 sonucu: ETILR -%6,09, RNPOL +%2,97</b> — iki isim de ayrılamadı. 04.12 tarama genişliği 187 yukarı / 395 aşağı / 40 yatay (%30,1 yükselen). Bu bir performans iddiası değildir.</p>
 </div>
 
 <div class="foot">
-  BIST Radar · Teknik İnceleme &amp; Öneriler Sayfası · Güncelleme: 04.12.2026 · Veri: 02.12 kapanışı + 03.12 ve 04.12 tek günlük kontrol · Mevcut motor kurallarını değiştirmez, eğitim amaçlıdır.
+  BIST Radar · Teknik İnceleme &amp; Öneriler Sayfası · Güncelleme: 07.12.2026 · Veri: 02.12 kapanışı + 03.12, 04.12 ve 07.12 tek günlük kontrol · Mevcut motor kurallarını değiştirmez, eğitim amaçlıdır.
 </div>
 
 </body>
