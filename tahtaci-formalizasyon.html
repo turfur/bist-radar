@@ -20,9 +20,80 @@ td.v{font-family:ui-monospace,monospace}
 .foot{color:#8892a0;font-size:12px;margin-top:14px;border-top:1px solid #232c3d;padding-top:8px}
 </style></head><body>
 <h2>TAHTACI FORMALİZASYON — TAVAN ADAYLARI + ZİNCİR FORMASYONLARI</h2>
-<div class="sub">BIST Radar · <b>son güncelleme: 25.11.2026 Salı kapanışı (12 tavan; Midas + TradingView çapraz 60/60 ✓)</b> · <a href="index.html" style="color:#F3BA2F"><b>GÜNLÜK CANLI TAHMİN ve ADAYLAR → index.html</b></a> (her iş günü 18:30) · bu sayfa <b>arşiv / formalizasyon dokümanıdır</b>: modelin nasıl kurulduğu ve 06.11 örnek günü burada kalır, günlük tahminler ana sayfada güncellenir · <b>h(n) seri pekişme eğrisi (25.11 ölçümü): 0,23 / 0,36 / 0,43 / 0,69 / 0,70 / 0,67</b> · formalizasyon hesapları BIST_Radar.py tarafından üretiliyor · eğitim amaçlıdır, yatırım tavsiyesi değildir</div>
+<div class="sub">BIST Radar · <b>son guncelleme: 07.12.2026 Pazartesi kapanisi (13 tavan / 20 taban; XU100 -%2,11; 08.12 bolumu en ustte) &middot; arsiv bolumleri 05.11-10.11 ve 25.11 olcumuyle korunur</b> · <a href="index.html" style="color:#F3BA2F"><b>GÜNLÜK CANLI TAHMİN ve ADAYLAR → index.html</b></a> (her iş günü 18:30) · bu sayfa <b>arşiv / formalizasyon dokümanıdır</b>: modelin nasıl kurulduğu ve 06.11 örnek günü burada kalır, günlük tahminler ana sayfada güncellenir · <b>h(n) seri pekişme eğrisi (07.12 ölçümü): 0,23 / 0,36 / 0,42 / 0,69 / 0,70 / 0,67</b> · formalizasyon hesapları BIST_Radar.py tarafından üretiliyor · eğitim amaçlıdır, yatırım tavsiyesi değildir</div>
 
 <div class="warn"><b>ANA KURAL:</b> RADARDA kartına <b>KAPANISTA</b> gir, pozisyon ≤%5, stop −%3, hedef +%8 (3 gün). Gün içi −%2 realized → gün biter. <b>Sabah teyidi (relvol ≥2) gelmezse o isim atlanır</b>. Tavan günü girilmez. Model listesi giriş listesi değildir.</div>
+
+<hr style="border:0;border-top:1px solid #232c3d;margin:20px 0">
+
+<h3>PAZARTESI 07.12 — GERCEK KAPANIS — 13 TAVAN / 20 TABAN (08.12 Salı icin)</h3>
+<div class="warn"><b>SAYI:</b> 07.12 kapanista <b>13 tavan</b> (esik &ge;%9,5) ve
+<b>20 taban</b> var; XU100 <b>-%2,11</b> (10.692,4), genislik 68 yukselen / 545 dusen /
+9 degismeyen. 08.12 icin tarama ciktisi: <b>Hawkes ~15,3 tavan · INGARCH ~15,5 tavan</b>
+(w=4.60 a=0.45 b=0.30) · Poisson guven bandi <b>8-26 tavan (ADET, yuzde degil)</b>.
+ETA (Fano): Var/E = 5.67 -&gt; eta = 0.82. Tahmin AYNI GUN icin degil, ertesi gun
+icindir; nokta tahmini degil bant okunur.</div>
+
+<div class="card"><b>13 TAVAN (07.12 kapanis)</b>
+<table><tr><th>Kod</th><th>07.12</th><th>Kod</th><th>07.12</th></tr><tr><td class="v">SARAE</td><td class="v">9.98</td><td class="v">AKENR</td><td class="v">9.95</td></tr><tr><td class="v">EPLAS</td><td class="v">9.98</td><td class="v">KTLEV</td><td class="v">9.94</td></tr><tr><td class="v">INTEK</td><td class="v">9.97</td><td class="v">KRONT</td><td class="v">9.94</td></tr><tr><td class="v">BAHKM</td><td class="v">9.97</td><td class="v">GUNDG</td><td class="v">9.94</td></tr><tr><td class="v">ANELE</td><td class="v">9.97</td><td class="v">FZLGY</td><td class="v">9.87</td></tr><tr><td class="v">POLHO</td><td class="v">9.96</td><td class="v">MZHLD</td><td class="v">9.78</td></tr><tr><td class="v">BIGEN</td><td class="v">9.96</td><td class="v"></td><td class="v"></td></tr></table>
+<span class="leg">Midas + TradingView capraz: kendi tespit 13 vs Midas 13 ESLESME
+(cift bagimsiz kaynak).</span></div>
+
+<div class="card"><b>20 TABAN (07.12 kapanis) - asagi yonlu gun</b>
+<table><tr><th>Kod</th><th>07.12</th><th>Kod</th><th>07.12</th></tr><tr><td class="v">SKYLP</td><td class="v">-10.0</td><td class="v">VEYAS</td><td class="v">-9.9</td></tr><tr><td class="v">SMRTG</td><td class="v">-10.0</td><td class="v">BRMEN</td><td class="v">-9.88</td></tr><tr><td class="v">PRZMA</td><td class="v">-9.98</td><td class="v">YAPRK</td><td class="v">-9.87</td></tr><tr><td class="v">SKYMD</td><td class="v">-9.98</td><td class="v">TEHOL</td><td class="v">-9.84</td></tr><tr><td class="v">PRKAB</td><td class="v">-9.97</td><td class="v">ARMGD</td><td class="v">-9.77</td></tr><tr><td class="v">UFUK</td><td class="v">-9.96</td><td class="v">TUCLK</td><td class="v">-9.73</td></tr><tr><td class="v">MAKTK</td><td class="v">-9.95</td><td class="v">HEDEF</td><td class="v">-9.7</td></tr><tr><td class="v">ETYAT</td><td class="v">-9.94</td><td class="v">LYDHO</td><td class="v">-9.58</td></tr><tr><td class="v">HRKET</td><td class="v">-9.91</td><td class="v">HDFGS</td><td class="v">-9.57</td></tr><tr><td class="v">IDGYO</td><td class="v">-9.91</td><td class="v">BULGS</td><td class="v">-9.56</td></tr></table>
+<span class="leg">20 taban / 13 tavan bir arada: gun yukari-asagi ikiye bolunmus.
+D1 KILITLI PAY: tum donem %48 (1973/4115), son 30 bar %70 (603/857) - kilitli
+tavan devam eder, izli tavan kovalanmaz.</span></div>
+
+<div class="card"><b>SALI 08.12 - YASAK = 07.12'nin 13 tavanı (giris yok):</b>
+<span class="chip bad">SARAE</span><span class="chip bad">EPLAS</span><span class="chip bad">INTEK</span><span class="chip bad">BAHKM</span><span class="chip bad">ANELE</span><span class="chip bad">POLHO</span><span class="chip bad">BIGEN</span><span class="chip bad">AKENR</span><span class="chip bad">KTLEV</span><span class="chip bad">KRONT</span><span class="chip bad">GUNDG</span><span class="chip bad">FZLGY</span><span class="chip bad">MZHLD</span>
+<span class="leg">Tavan gunu girilmez kurali. 4-%9,5 bandinda kalan 11 isim
+yasak degildir ama RADARDA degil:</span>
+<span class="chip mid">DSTKF</span><span class="chip mid">SELEC</span><span class="chip mid">ARTMS</span><span class="chip mid">DMSAS</span><span class="chip mid">ALCAR</span><span class="chip mid">MANAS</span><span class="chip mid">SAFKR</span><span class="chip mid">ODINE</span><span class="chip mid">KERVN</span><span class="chip mid">KGYO</span><span class="chip mid">KNFRT</span></div>
+
+<div class="card"><b>RADARDA 08.12 - 0 ADAY (filtre calisiyor, kacirma degil):</b>
+07.12'de 4-%9,5 bandinda yalnizca 11 isim vardi ve cogunun relvol &lt; 2 idi;
+kapanisa dogru bant daraldi (PKART 16:57'de +%6,67 adaydi, kapanista +%0,90'a
+dustu ve listeden cikti). Sert dusbunde aday cikmamasi filtre calistiginin
+kuresidir. <b>Canli giris 16.12'ye kadar kapalidir</b>; buradaki sifir aday
+bir karar degil, olcum kaydidir.</div>
+
+<div class="card"><b>TAHTACI EL IZI (son 14 gun, ayni gun beraber tavan)</b>
+<b>Kume A</b> <span class="chip ">GUNDG</span><span class="chip ">TEHOL</span><span class="chip ">PEKGY</span><span class="chip ">MANAS</span><span class="chip ">IHLGM</span><span class="chip ">IEYHO</span><span class="chip ">IDGYO</span><span class="chip ">ALKLC</span> <span class="leg">(beraber tavan yogunlugu %100)</span><br><b>Kume B</b> <span class="chip ">SMART</span><span class="chip ">HEDEF</span><span class="chip ">GZNMI</span><span class="chip ">BIENY</span> <span class="leg">(beraber tavan yogunlugu %100)</span><br><b>Kume C</b> <span class="chip ">SVGYO</span><span class="chip ">ISVEA</span> <span class="leg">(beraber tavan yogunlugu %100)</span><br>
+<span class="leg">Olcut: Jaccard &ge;%75, ortak &ge;3 gun. Ayni el izi = ayni
+operasyon disiplini olasiligi; kumeden biri tavanlayinca digerleri izleme
+listesine girer. Giris kurali degildir - gozlem katmani. 07.12'de kumeden
+<b>GUNDG tavan atti</b>; diger uye izlemeye alindi. 07.12'de "TAHTACI" etiketli
+TAVAN-GUNU karti SAYILMADI - bugun elle etiketli tahtaci oyunu gorulmedi.</div>
+
+<div class="card"><b>ILK TAVAN AVI - zincir formasyonlari (kilit OLMADAN onceki pencere, olcum)</b>
+<table><tr><th>Aday</th><th>Zincir sinyali (lift)</th><th>Son kapanis</th></tr><tr><td class="v"><b>PRZMA</b></td><td>BAHKM>PRZMA x2.2 · KTLEV>PRZMA x2.1</td><td class="v">4.60</td></tr><tr><td class="v"><b>TMPOL</b></td><td>KTLEV>TMPOL x3.8</td><td class="v">65.05</td></tr><tr><td class="v"><b>ATEKS</b></td><td>BAHKM>ATEKS x3.6</td><td class="v">58.65</td></tr><tr><td class="v"><b>AHSGY</b></td><td>KTLEV>AHSGY x2.9</td><td class="v">7.09</td></tr><tr><td class="v"><b>GEREL</b></td><td>KTLEV>GEREL x2.8</td><td class="v">19.55</td></tr><tr><td class="v"><b>KARTN</b></td><td>BAHKM>KARTN x2.8</td><td class="v">90.50</td></tr><tr><td class="v"><b>SKTAS</b></td><td>KTLEV>SKTAS x2.7</td><td class="v">1.06</td></tr><tr><td class="v"><b>VANGD</b></td><td>KTLEV>VANGD x2.5</td><td class="v">43.60</td></tr><tr><td class="v"><b>YAPRK</b></td><td>KTLEV>YAPRK x2.5</td><td class="v">6.03</td></tr><tr><td class="v"><b>TGSAS</b></td><td>BAHKM>TGSAS x2.3</td><td class="v">110.10</td></tr></table>
+<span class="leg">Zincir (ertesi gun gecis, lift) BAGLANTI arar; el izi AYNI GUN
+birlikte hareket etmeyi olcer. Ikisi ayridir. YAPRK hem av listesinde hem 07.12
+taban listesinde - zincir sinyali isabet etmedi, kayit olarak burada duruyor.</div>
+
+<div class="card"><b>GUNLUK KARNE + TEKRAR ORANI (karnes.csv + iz_kayit.csv)</b>
+<table><tr><th>Sinyal gunu</th><th>Liste (top-5, p sirasi)</th><th>Sonraki gun</th><th>Tav/Tab</th><th>Ort. getiri %</th></tr><tr><td class="v">2026-12-07</td><td>BIGEN, KTLEV, AKENR, ANELE, EPLAS</td><td colspan="3" class="y">bekliyor</td></tr><tr><td class="v">2026-12-04</td><td>UFUK, KTLEV, BIGEN, PRKAB, ANELE</td><td class="v">2026-12-07</td><td>3 tav / 2 tab</td><td class="k">+1.99</td></tr><tr><td class="v">2026-12-03</td><td>BIGEN, LYDHO, DSTKF, UFUK, LYDYE</td><td class="v">2026-12-04</td><td>2 tav / 1 tab</td><td class="k">+0.11</td></tr><tr><td class="v">2026-12-02</td><td>HEDEF, BIGEN, SMART, DSTKF, BIENY</td><td class="v">2026-12-03</td><td>2 tav / 1 tab</td><td class="r">-0.47</td></tr></table>
+<div class="leg"><b>Tekrar orani (son 30 gun): %58,7</b> - 104 secimde 43 benzersiz
+isim. En cok donen: KTLEV 11 gun, BIGEN 11, MANAS 10, UFUK 8, TMPOL 6, LYDHO 4.
+Yuksek oran, modelin tavan devami yuzunden ayni kucuk gruba kilitlendigini gosterir -
+<b>yapisal sinirlilik, 16.12 kararinin "model zamanlama" basliginin konusudur.</b>
+Tablo listenin bir sonraki islem gununde kac tavan / kac tabana gittigini gosterir;
+04.12 listesi 07.12'de 3 tav / 2 tab ile ort +%1,99 cikti, ama icindeki UFUK ve
+PRKAB ikisi de TABANA gitti - kaba gunlerde liste kirilgan.</div></div>
+
+<div class="card"><b>04.12 LOJISTIK top-10 - 07.12 SONUCU (olcum)</b>
+<div class="leg">Ortalama <b>+%0,47</b> vs XU100 <b>-%2,11</b>; top-3 <b>+%3,31</b>.
+Ama <b>#1 UFUK -%9,96 TABAN ve #4 PRKAB -%9,97 TABAN</b> - sira basindaki ikisi
+limit asagi gitti. 04.12 tavan kohortu (16 isim) 07.12'de: 6'si tekrar tavan,
+3'u taban (MAKTK, PRKAB, UFUK), ortalama +%1,20. <b>Toplam getiri ortalamasi
+pozitif olsa da dagilim iki uclu; tek gunluk hukum verilmez.</b></div></div>
+
+<div class="card"><b>h(n) SERI PEKISME (GUNCEL olcum)</b>
+<div class="leg">h(1..6) = <b>0.23, 0.36, 0.42, 0.69, 0.70, 0.67</b> (1y seri,
+kendi sayimimiz). 4. seride belirgin atlama var. Bu degerler TEKRAR IZI blogunun
+tek kaynagidir; formalizasyon sayfasindaki eski "0,43" yazimi guncel 0.42 ile
+degistirildi. F7 = 0.5 x kendi h(n) + 0.5 x ustel yenileme (P 10gde = 1-e^(-10/40)).</div></div>
 
 <hr style="border:0;border-top:1px solid #232c3d;margin:20px 0">
 
