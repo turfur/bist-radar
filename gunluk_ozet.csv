@@ -4,3 +4,4 @@ tarama,bar,evren,veri,yukari,asagi,yatay,tavan,radarda,model_top3,eksik,eski_bar
 2026-12-06 22:51,2026-12-04,622,622,187,393,42,16,0,UFUK %11.3; KTLEV %10.8; BIGEN %10.7,0,0,temiz
 2026-12-08 00:43,2026-12-07,622,622,69,551,2,13,0,BIGEN %9.5; KTLEV %9.3; ANELE %8.7,0,0,1 hissede |getiri| > %20 (split/veri kontrolu)
 2026-12-08 19:10,2026-12-08,622,622,275,315,32,22,1,KTLEV %11.1; BIGEN %11.0; ANELE %10.9,0,0,1 hissede |getiri| > %20 (split/veri kontrolu)
+2026-12-09 22:00,2026-12-09,622,621,352,226,43,23,2,HEDEF %12.2; KTLEV %11.2; HDFGS %11.1,1,0,1 hissede veri yok | 1 hissede |getiri| > %20 (split/veri kontrolu)

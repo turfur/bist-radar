@@ -1,59 +1,62 @@
 {
- "son_guncelleme": "2026-12-08T19:10:57+03:00",
- "bar": "2026-12-08",
+ "son_guncelleme": "2026-12-09T22:00:19+03:00",
+ "bar": "2026-12-09",
  "evren": 622,
- "veri_gelen": 622,
- "eksik": 0,
+ "veri_gelen": 621,
+ "eksik": 1,
  "eski_bar": 0,
  "aykiri_getiri": 1,
- "yukari": 275,
- "asagi": 315,
- "yatay": 32,
- "tavan": 22,
+ "yukari": 352,
+ "asagi": 226,
+ "yatay": 43,
+ "tavan": 23,
  "tavan_isimler": [
+  "ALKLC",
   "ANELE",
   "AVOD",
-  "BIENY",
   "BIGEN",
-  "BKRGY",
-  "BRKVY",
-  "EFOR",
-  "ETILR",
-  "FLAP",
   "FZLGY",
-  "GZNMI",
+  "GOLDA",
   "HDFGS",
   "HEDEF",
-  "KGYO",
+  "ISDMR",
+  "KARCL",
   "KTLEV",
-  "NETGL",
+  "LYDHO",
+  "LYDYE",
+  "MANAS",
   "ODINE",
-  "PKENT",
-  "POLHO",
-  "QUAGR",
-  "SMRVA",
-  "SSAAT"
+  "PATEK",
+  "PRKAB",
+  "SARAE",
+  "SKTAS",
+  "SMART",
+  "TEHOL",
+  "TURGG",
+  "UFUK"
  ],
  "radarda": [
-  "KRONT"
+  "FLAP",
+  "KGYO"
  ],
  "model_top3": [
   {
+   "kod": "HEDEF",
+   "p": 0.1218
+  },
+  {
    "kod": "KTLEV",
-   "p": 0.1107
+   "p": 0.1122
   },
   {
-   "kod": "BIGEN",
-   "p": 0.11
-  },
-  {
-   "kod": "ANELE",
-   "p": 0.1089
+   "kod": "HDFGS",
+   "p": 0.1106
   }
  ],
  "canli": false,
- "sonraki_tarama": "2026-12-09T18:30:00+03:00",
+ "sonraki_tarama": "2026-12-10T18:30:00+03:00",
  "uyarilar": [
+  "1 hissede veri yok",
   "1 hissede |getiri| > %20 (split/veri kontrolu)"
  ]
 }
