@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BIST Radar - Kagit-Canli Defter</title>
+<style>
+body{background:#0d1117;color:#c9d1d9;font-family:Segoe UI,Roboto,sans-serif;
+margin:0;padding:16px;font-size:14px}
+h1{font-size:20px;color:#f0f6fc}
+.box{background:#161b22;border:1px solid #30363d;border-radius:8px;
+padding:12px;margin:10px 0;line-height:1.5}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{border-bottom:1px solid #30363d;padding:6px 8px;text-align:left}
+th{color:#8b949e;font-weight:600}
+.chip{display:inline-block;background:#161b22;border:1px solid #30363d;
+border-radius:6px;padding:4px 10px;margin:3px 6px 3px 0}
+.warn{color:#f3ba2f}.red{color:#ea3943}.grn{color:#16c784}
+.leg{color:#8b949e;font-size:12px;margin-top:8px}
+</style></head><body>
+<h1>KAGIT-CANLI DEFTER <span style="color:#f3ba2f;font-size:14px">
+(RADARDA protokolu - KAGIT, emir degildir)</span></h1>
+<div class="box">
+<b>Protokol (donmus kurallar):</b> sinyal gunu T (skor&gt;=4 &amp; gunluk rv&gt;=2)
+&rarr; <b>T+1 10:00 gercek rv &gt;= 2 teyidi</b> (rv_1000.csv) &rarr;
+T+1 kapanisinda giris; tavan gunu giris yasak; stop -%3 / hedef +%8
+(kapanisa gore); giris sonrasi 5. seans zorunlu cikis; maliyet -0.2 puan.
+Tek hisse portfoyde en fazla %5.<br>
+<b class="warn">RADAR_CANLI=False (18.11.2026 - 16.12.2026): bu defter
+canli emir uretmez</b>, yalnizca donmus kurallarla kagittan olcum biriktirir.
+"Olasilik tarar, garanti vermez"; kayip mumkundur.
+</div>
+<div class="box">
+<span class="chip">Bekleyen (T+1 teyidi): <b>1</b></span>
+<span class="chip">Acik pozisyon: <b>0</b></span>
+<span class="chip">Kapali: <b>0</b></span>
+<span class="chip">Iptal: <b>0</b></span>
+
+<span class="chip">Guncelleme: 11.12.2026 01:43 | kaynak: iz_kayit (Midas) + rv_1000 (yf 1m)</span>
+</div>
+<div class="box" style="overflow-x:auto">
+<table>
+<tr><th>Sinyal (T)</th><th>Kod</th><th>Durum</th><th>Giris (T+1)</th>
+<th>Giris fiy.</th><th>rv 10:00</th><th>Cikis</th><th>Getiri %</th>
+<th>Not</th></tr>
+<tr><td>2026-12-10</td><td><b>HDFGS</b></td><td style="color:#2f81f7">BEKLIYOR</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>sinyal alindi</td></tr>
+</table>
+<div class="leg">Getiri = (cikis/giris - 1) x 100 - 0.2 maliyet.
+Durumlar: BEKLIYOR = T+1 teyidi bekliyor; ACIK = pozisyon acik;
+KAPANDI = stop/hedef/sure ile kapandi; IPTAL = teyit yok / tavan gunu /
+rv olcumu yok. Liste GIRIS EMRI degildir.</div>
+</div>
+</body></html>
