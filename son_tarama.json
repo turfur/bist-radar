@@ -1,52 +1,84 @@
 {
- "son_guncelleme": "2026-12-13T22:54:59+03:00",
- "bar": "2026-12-11",
+ "son_guncelleme": "2026-12-14T22:50:31+03:00",
+ "bar": "2026-12-14",
  "evren": 622,
- "veri_gelen": 622,
- "eksik": 0,
+ "veri_gelen": 619,
+ "eksik": 3,
  "eski_bar": 0,
  "aykiri_getiri": 0,
- "yukari": 197,
- "asagi": 394,
- "yatay": 31,
- "tavan": 17,
+ "yukari": 471,
+ "asagi": 129,
+ "yatay": 19,
+ "tavan": 47,
  "tavan_isimler": [
+  "A1CAP",
+  "ANGEN",
+  "AVHOL",
   "BANVT",
-  "BRMEN",
-  "DYOBY",
+  "BEYAZ",
+  "BIGEN",
+  "BIGTK",
+  "BINBN",
+  "BINHO",
+  "BORLS",
+  "BRKVY",
+  "BSOKE",
+  "BTCIM",
+  "BULGS",
+  "CEMZY",
+  "DGNMO",
+  "DSTKF",
+  "EKOS",
+  "GLRYH",
   "HEDEF",
+  "IDGYO",
+  "IEYHO",
   "IHEVA",
   "IHLGM",
-  "INTEK",
-  "INVES",
+  "INFO",
+  "IZENR",
+  "IZFAS",
+  "KAYSE",
   "KTLEV",
   "LIDER",
+  "LYDHO",
   "MANAS",
-  "PAMEL",
-  "PATEK",
+  "MERKO",
+  "MMCAS",
+  "NETGL",
+  "ORMA",
+  "OZRDN",
+  "PASEU",
   "PRZMA",
+  "RTALB",
+  "RUZYE",
+  "SANFM",
+  "SELEC",
+  "SUNTK",
   "TEHOL",
-  "TURGG",
-  "VERUS"
+  "TMPOL",
+  "UFUK"
  ],
  "radarda": [
-  "RUZYE"
+  "VERUS"
  ],
  "model_top3": [
   {
    "kod": "PRZMA",
-   "p": 0.1234
-  },
-  {
-   "kod": "MANAS",
-   "p": 0.12
+   "p": 0.1134
   },
   {
    "kod": "HEDEF",
-   "p": 0.1087
+   "p": 0.111
+  },
+  {
+   "kod": "MANAS",
+   "p": 0.1101
   }
  ],
  "canli": false,
- "sonraki_tarama": "2026-12-14T18:30:00+03:00",
- "uyarilar": []
+ "sonraki_tarama": "2026-12-15T18:30:00+03:00",
+ "uyarilar": [
+  "3 hissede veri yok: DUNYH, KERVN, PAPIL"
+ ]
 }
