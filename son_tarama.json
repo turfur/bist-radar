@@ -1,53 +1,45 @@
 {
- "son_guncelleme": "2026-12-14T23:04:34+03:00",
- "bar": "2026-12-14",
+ "son_guncelleme": "2026-12-15T11:05:18+03:00",
+ "bar": "2026-12-15",
  "evren": 622,
  "veri_gelen": 621,
  "eksik": 1,
  "eski_bar": 0,
- "aykiri_getiri": 0,
- "yukari": 471,
- "asagi": 131,
- "yatay": 19,
- "tavan": 46,
+ "aykiri_getiri": 4,
+ "yukari": 454,
+ "asagi": 143,
+ "yatay": 24,
+ "tavan": 37,
  "tavan_isimler": [
   "A1CAP",
   "ANGEN",
-  "AVHOL",
+  "BALAT",
   "BANVT",
-  "BEYAZ",
   "BIGEN",
   "BIGTK",
-  "BINBN",
-  "BINHO",
-  "BORLS",
-  "BRKVY",
   "BSOKE",
   "BTCIM",
   "BULGS",
   "CEMZY",
   "DGNMO",
+  "DOHOL",
   "DSTKF",
-  "EKOS",
-  "GLRYH",
+  "EDATA",
   "HEDEF",
   "IDGYO",
-  "IEYHO",
-  "IHEVA",
-  "IHLGM",
   "INFO",
   "IZENR",
   "IZFAS",
-  "KAYSE",
-  "KTLEV",
-  "LIDER",
+  "KUVVA",
+  "KUYAS",
   "LYDHO",
   "MANAS",
   "MERKO",
   "MMCAS",
   "NETGL",
   "OZRDN",
-  "PASEU",
+  "PEKGY",
+  "PLTUR",
   "PRZMA",
   "RTALB",
   "RUZYE",
@@ -55,29 +47,27 @@
   "SELEC",
   "SUNTK",
   "TEHOL",
-  "TMPOL",
-  "UFUK"
+  "YONGA"
  ],
- "radarda": [
-  "VERUS"
- ],
+ "radarda": [],
  "model_top3": [
   {
-   "kod": "PRZMA",
-   "p": 0.1133
-  },
-  {
-   "kod": "HEDEF",
-   "p": 0.1109
-  },
-  {
    "kod": "MANAS",
-   "p": 0.11
+   "p": 0.1272
+  },
+  {
+   "kod": "TEHOL",
+   "p": 0.1124
+  },
+  {
+   "kod": "EDATA",
+   "p": 0.1092
   }
  ],
  "canli": false,
  "sonraki_tarama": "2026-12-15T18:30:00+03:00",
  "uyarilar": [
-  "1 hissede veri yok: DUNYH"
+  "1 hissede veri yok: DUNYH",
+  "4 hissede |getiri| > %20 (split/veri kontrolu): DGNMO +20.9, INFO +20.0, OZRDN +20.8, TEHOL +20.6"
  ]
 }
