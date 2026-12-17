@@ -1,0 +1,109 @@
+<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ARAŞTIRMA PLANI — 18–25 Aralık 2026 | BIST Radar</title><style>
+body{background:#0B0E14;color:#e8ecf1;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;margin:0 auto;padding:12px;max-width:960px}
+h2{margin:6px 0 10px}h3{margin:18px 0 8px;color:#F3BA2F}
+.sub{color:#8892a0;font-size:13px;margin-bottom:12px}
+.card{background:#131926;border:1px solid #232c3d;border-radius:12px;padding:12px 14px;margin:10px 0}
+.warn{background:#2a2113;border:1px solid #8a6d2f;border-radius:10px;padding:10px 12px;font-size:14px;margin:12px 0;line-height:1.5}
+.note{background:#101c15;border:1px solid #1d5c3a;border-radius:10px;padding:10px 12px;font-size:14px;margin:12px 0;line-height:1.5}
+table{border-collapse:collapse;width:100%;font-size:13px;margin:10px 0}
+th,td{border:1px solid #232c3d;padding:6px 8px;text-align:left;vertical-align:top}
+th{color:#8892a0;font-weight:600;background:#101521}
+code{background:#101521;border:1px solid #232c3d;border-radius:6px;padding:1px 5px;font-size:12px;color:#e8ecf1}
+ul,ol{margin:6px 0 4px 20px;padding:0;line-height:1.55;font-size:14px}
+li{margin:3px 0}
+.k{color:#16C784;font-weight:700}.r{color:#EA3943;font-weight:700}.y{color:#F3BA2F;font-weight:700}.o{color:#F97316;font-weight:700}
+.chip{display:inline-block;background:#1a2233;border:1px solid #2c3a55;border-radius:8px;padding:3px 8px;margin:2px 4px 2px 0;font-size:12px;color:#e8ecf1}
+.chip.ok{border-color:#16C784;color:#16C784}
+.chip.wait{border-color:#F3BA2F;color:#F3BA2F}
+.foot{color:#8892a0;font-size:12px;margin-top:16px;border-top:1px solid #232c3d;padding-top:8px}
+a{color:#F3BA2F}
+</style></head><body>
+<div style="margin-bottom:8px"><a href="index.html">&#8592; Ana sayfa</a> &nbsp;|&nbsp; <a href="tahtaci-formalizasyon.html" style="color:#F3BA2F;font-weight:600">&#128218; TAHTACI FORMALIZASYON</a> &nbsp;|&nbsp; <a href="model-matematik.html" style="color:#16C784;font-weight:600">&#128202; MODEL MATEMATIK PANELI</a> &nbsp;|&nbsp; <a href="adaylar.html" style="color:#F3BA2F;font-weight:600">&#127919; GUNLUK ADAYLAR</a> &nbsp;|&nbsp; <a href="destek-direnc.html" style="color:#e8ecf1;font-weight:600">&#128205; DESTEK-DIRENC</a> &nbsp;|&nbsp; <a href="durum.html" style="color:#F3BA2F;font-weight:600">&#9881; SISTEM DURUMU</a> &nbsp;|&nbsp; <a href="oneriler.html" style="color:#4A9EFF;font-weight:600">&#128161; ONERILER &amp; ANALIZ</a></div>
+
+<h2>ARAŞTIRMA PLANI — 18–25 ARALIK 2026</h2>
+<div class="sub">BIST Radar · <b>ön-kayıt</b> · son güncelleme: 17.12.2026 · canlı giriş yok (Karar A) · kaynak: <code>_ARASTIRMA_PLANI.md</code></div>
+
+<div class="warn">
+<b>Bu sayfa bir sinyal veya giriş listesi değildir.</b> Tavan devamı dışında, uygulanabilir fiyattan ve maliyet sonrası pozitif kenar arayan ön-kayıtlı araştırma planıdır. Sonuçlar geldikçe bu sayfa güncellenecek; sonuç görüldükten sonra parametre değiştirilmez. Canlı giriş yoktur; olasılık tarar, garanti vermez.
+</div>
+
+<div class="card">
+<h3 style="margin-top:0">Amaç ve çerçeve</h3>
+<ul>
+<li><b>Hedef:</b> Tavan devamı dışında, T+1 açılışta alınabilen, maliyet sonrası pozitif ve out-of-sample doğrulanmış bir kenar bulmak.</li>
+<li><b>Çerçeve:</b> Karar A — canlı giriş kapalı. Bu plan <b>ön-kayıttır</b>; sonuç görüldükten sonra parametre değişikliği yeni hipotez sayılır ve ayrı raporlanır.</li>
+<li><b>Rutin:</b> 10:07 RV 1000, 18:30 günlük tarama ve kâğıt defter (ANGEN / bekleyen RTALB) aynen devam eder. Tavan/tahtacı/zincir sayfalarına yeni özellik eklenmez.</li>
+</ul>
+</div>
+
+<div class="card">
+<h3 style="margin-top:0">Ortak kurallar ve kabul kriterleri</h3>
+<table>
+<tr><th>Kalem</th><th>Kural</th></tr>
+<tr><td><b>Veri</b></td><td><code>ham_4y.pkl</code> (25.11.2022 – 27.11.2026, 622 kod, auto_adjust=True). Mümkünse 28.11–17.12 taze veri eklenir; eklenemezse test 27.11'e kadar yapılır, son 15 gün ayrı doğrulama not edilir.</td></tr>
+<tr><td><b>Test penceresi</b></td><td>60 bar ısınma sonrası <b>2023-05-01 → 2026-11-27</b> (walk-forward, genişleyen pencere). Son 12 ay (2025-12 → 2026-11) ayrıca raporlanır.</td></tr>
+<tr><td><b>Evren</b></td><td>YASAK_KOD hariç. Sinyal günü son 20 gün ortalama günlük işlem hacmi (Close×Volume) <b>≥ 100M TL</b>, fiyat <b>≥ 5 TL</b>, en az 60 bar geçmiş. Likidite duyarlılığı: 50M / 200M TL.</td></tr>
+<tr><td><b>Giriş</b></td><td>Sinyal günü t kapanışından sonra <b>T+1 açılış</b>. T+1 açılış tavan (gap ≥ +%9,5) veya gap &gt; +%3 ise işlem yok. Duyarlılık: gap filtresi kapalı.</td></tr>
+<tr><td><b>Çıkış (baz)</b></td><td><span class="r">−%3 stop</span>, <span class="k">+%8 hedef</span>, en fazla 5 işlem günü; aynı barda ikisi de görülürse <b>stop önce</b> (muhafazakâr).</td></tr>
+<tr><td><b>Maliyet</b></td><td>Baz <b>%0,4 tur</b> (0,2 komisyon + 0,2 kayma). Duyarlılık: %0,2 ve %0,6.</td></tr>
+<tr><td><b>İstatistik</b></td><td>İşlem başına ortalama, medyan, isabet; <b>gün-kümeli SE</b> ve %95 güven aralığı; yıl bazlı dağılım; en iyi 5 işlem çıkarıldığında ortalama; portföy simülasyonu (en fazla 5 eşzamanlı eşit ağırlık) ikincil.</td></tr>
+<tr><td><b>PASS</b></td><td>Uygulanabilir giriş + baz maliyet sonrası ortalama &gt; 0; gün-kümeli %95 alt sınır &gt; 0; n ≥ 100 işlem VE ≥ 6 ay; yılların çoğunda pozitif; en iyi 5 işlem çıkarılınca hâlâ pozitif.</td></tr>
+<tr><td><b>Karar</b></td><td><b>PASS →</b> yalnızca kâğıt defter + ileri test. Canlı giriş yok (Karar A). <b>FAIL →</b> hat kapatılır; parametre avına girilmez.</td></tr>
+</table>
+</div>
+
+<div class="card">
+<h3 style="margin-top:0">Hat 1 — Likit momentum (20 günlük zirve + hacim)</h3>
+<ul>
+<li><b>Sinyal (t kapanışı):</b> <code>Close[t] &gt; max(High[t-20 … t-1])</code> (önceki 20 seansın en yükseği kapanışla kırılır) <b>ve</b> <code>Volume[t] ≥ 1,5 × ortalama(Volume[t-20 … t-1])</code> <b>ve</b> likidite/fiyat koşulları.</li>
+<li><b>Ön-kayıtlı baz:</b> 20 gün / 1,5x hacim / 100M TL likidite / %0,4 maliyet / T+1 açılış / −%3 +%8 5 gün.</li>
+<li><b>Duyarlılık (karar için değil, sağlamlık):</b> zirve 15 ve 30 gün; hacim 1,2x ve 2,0x; likidite 50M ve 200M TL; gap filtresi kapalı; maliyet %0,2 ve %0,6.</li>
+<li><b>Çıktılar:</b> <code>_arastirma_momentum_sonuc.json</code>, <code>_arastirma_momentum_islemler.csv</code>, kısa rapor.</li>
+</ul>
+</div>
+
+<div class="card">
+<h3 style="margin-top:0">Hat 2 — Aşırı satım dönüşü</h3>
+<ul>
+<li><b>Sinyal (t kapanışı):</b> <code>RSI(14) ≤ 30</code>; aynı gün dönüş teyidi <code>Close[t] &gt; Open[t]</code> ve <code>Close[t] &gt; Close[t-1]</code>; <code>Volume[t] ≥ 1,5 × ortalama(Volume[t-20 … t-1])</code>; likidite/fiyat koşulları ortak.</li>
+<li>Giriş, çıkış, maliyet ve kabul kriterleri ortak kurallarla aynıdır.</li>
+<li>Hat 1 FAIL ise birincil aday; yine de bağımsız test edilir. İki hat da aynı veride test edildiği için “en iyiyi seçme” yanlılığına dikkat; ikisi de PASS etmedikçe kâğıt yok.</li>
+<li><b>Çıktılar:</b> <code>_arastirma_oversold_sonuc.json</code>, <code>_arastirma_oversold_islemler.csv</code>.</li>
+</ul>
+</div>
+
+<div class="card">
+<h3 style="margin-top:0">KAP katalizörü (fizibilite)</h3>
+<p style="font-size:14px;line-height:1.5;margin:4px 0">Günlük OHLCV'de KAP zaman damgası ve haber içeriği yok. Ücretsiz, zaman damgalı, geriye dönük KAP akışı yoksa test edilemez; <b>“veri yok”</b> olarak raporlanır. Uydurma veri kullanılmaz.</p>
+</div>
+
+<div class="card">
+<h3 style="margin-top:0">Takvim (Europe/Istanbul)</h3>
+<table>
+<tr><th>Gün</th><th>Saat</th><th>İş</th><th>Çıktı</th><th>Durum</th></tr>
+<tr><td><b>18.12 Cuma</b></td><td>10:30</td><td>Veri denetimi (<code>ham_4y</code> + son 15 gün), momentum baz testi</td><td>İlk sonuç + işlem CSV'si</td><td><span class="chip wait">Planlandı</span></td></tr>
+<tr><td><b>21.12 Pazartesi</b></td><td>10:30</td><td>Momentum sağlamlık: maliyet, yıl, en iyi 5, parametre komşuları, gap filtresi, portföy → PASS/FAIL</td><td>Karar notu</td><td><span class="chip wait">Planlandı</span></td></tr>
+<tr><td><b>22.12 Salı</b></td><td>10:30</td><td>Aşırı satım dönüşü baz testi</td><td>İlk sonuç + işlem CSV'si</td><td><span class="chip wait">Planlandı</span></td></tr>
+<tr><td><b>23.12 Çarşamba</b></td><td>10:30</td><td>Oversold sağlamlık + iki hattın karşılaştırması; KAP fizibilitesi</td><td>Karşılaştırma + PASS/FAIL</td><td><span class="chip wait">Planlandı</span></td></tr>
+<tr><td><b>24.12 Perşembe</b></td><td>16:30</td><td>Go/no-go karar notu (<code>_16ARALIK_KARAR.md</code> eki)</td><td>PASS varsa kâğıt protokolü; yoksa kapatma</td><td><span class="chip wait">Planlandı</span></td></tr>
+<tr><td><b>25.12 Cuma</b></td><td>16:30</td><td>Tampon/eksik kontrolü, haftalık özet; yeni katman yok</td><td>Kısa kapanış raporu</td><td><span class="chip wait">Planlandı</span></td></tr>
+</table>
+<div class="sub" style="margin-top:6px">Günlük rutin: 10:07 RV 1000, 18:30 günlük tarama, açık kâğıt pozisyonlar (ANGEN; bekleyen RTALB).</div>
+</div>
+
+<div class="card">
+<h3 style="margin-top:0">Disiplin</h3>
+<ul>
+<li>Sonuç görüldükten sonra parametre değiştirmek yasak; her değişiklik yeni hipotez ve ayrı test.</li>
+<li>Her gün yalnızca 3 KPI: <b>işlem sayısı, işlem başı net ortalama, gün-kümeli %95 GA</b>.</li>
+<li>Yeni web sayfası/katman yok; raporlar Markdown/JSON/CSV.</li>
+<li>Canlı giriş yok; kabul kriteri geçilse bile önce kâğıt ileri test.</li>
+</ul>
+</div>
+
+<div class="note"><b>Skor:</b> Tahmin = yok. Bu sayfa bir ön-kayıt planıdır; sonuçlar geldikçe güncellenecek.</div>
+
+<div class="foot">BIST Radar · Araştırma Planı · 17.12.2026'da eklendi · kaynak: <code>_ARASTIRMA_PLANI.md</code> · <a href="index.html">Ana sayfaya dön</a></div>
+</body></html>
