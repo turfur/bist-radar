@@ -1,47 +1,44 @@
 {
- "son_guncelleme": "2026-12-17T18:31:13+03:00",
- "bar": "2026-12-17",
+ "son_guncelleme": "2026-12-18T19:00:18+03:00",
+ "bar": "2026-12-18",
  "evren": 622,
  "veri_gelen": 621,
  "eksik": 1,
  "eski_bar": 0,
  "aykiri_getiri": 0,
- "yukari": 297,
- "asagi": 285,
- "yatay": 39,
- "tavan": 11,
+ "yukari": 258,
+ "asagi": 319,
+ "yatay": 44,
+ "tavan": 10,
  "tavan_isimler": [
   "AKSUE",
-  "ATATP",
-  "DURDO",
-  "EUHOL",
-  "HATSN",
-  "KUVVA",
-  "NETAS",
-  "PENGD",
-  "PKART",
-  "SELEC",
-  "SMART"
+  "ATAGY",
+  "BALSU",
+  "BEYAZ",
+  "DGNMO",
+  "FLAP",
+  "MERKO",
+  "NETGL",
+  "OYLUM",
+  "TARKM"
  ],
- "radarda": [
-  "RTALB"
- ],
+ "radarda": [],
  "model_top3": [
   {
-   "kod": "SMART",
-   "p": 0.1101
+   "kod": "AKSUE",
+   "p": 0.0911
   },
   {
-   "kod": "EUHOL",
-   "p": 0.1039
+   "kod": "OYLUM",
+   "p": 0.0803
   },
   {
-   "kod": "KUVVA",
-   "p": 0.0993
+   "kod": "DGNMO",
+   "p": 0.0802
   }
  ],
  "canli": false,
- "sonraki_tarama": "2026-12-18T18:30:00+03:00",
+ "sonraki_tarama": "2026-12-21T18:30:00+03:00",
  "uyarilar": [
   "1 hissede veri yok: DUNYH"
  ]
