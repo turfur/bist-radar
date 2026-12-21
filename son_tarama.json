@@ -1,44 +1,61 @@
 {
- "son_guncelleme": "2026-12-18T19:00:18+03:00",
- "bar": "2026-12-18",
+ "son_guncelleme": "2026-12-21T22:43:09+03:00",
+ "bar": "2026-12-21",
  "evren": 622,
  "veri_gelen": 621,
  "eksik": 1,
  "eski_bar": 0,
  "aykiri_getiri": 0,
- "yukari": 258,
- "asagi": 319,
- "yatay": 44,
- "tavan": 10,
+ "yukari": 272,
+ "asagi": 318,
+ "yatay": 31,
+ "tavan": 27,
  "tavan_isimler": [
-  "AKSUE",
-  "ATAGY",
-  "BALSU",
-  "BEYAZ",
-  "DGNMO",
-  "FLAP",
-  "MERKO",
-  "NETGL",
-  "OYLUM",
-  "TARKM"
+  "ADEL",
+  "ANELE",
+  "ANGEN",
+  "ARMGD",
+  "ARTMS",
+  "BANVT",
+  "BIGEN",
+  "DURKN",
+  "EGEPO",
+  "HURGZ",
+  "ISVEA",
+  "KARCL",
+  "KPEKS",
+  "MANAS",
+  "ORZAX",
+  "OZYSR",
+  "RTALB",
+  "RUZYE",
+  "SANEL",
+  "SELEC",
+  "SKYLP",
+  "SMRTG",
+  "SVGYO",
+  "TDGYO",
+  "TKNKA",
+  "VEYAS",
+  "YEOTK"
  ],
  "radarda": [],
  "model_top3": [
   {
-   "kod": "AKSUE",
-   "p": 0.0911
+   "kod": "MANAS",
+   "p": 0.0939
   },
   {
-   "kod": "OYLUM",
-   "p": 0.0803
+   "kod": "SKYLP",
+   "p": 0.0895
   },
   {
-   "kod": "DGNMO",
-   "p": 0.0802
+   "kod": "ANELE",
+   "p": 0.0849
   }
  ],
  "canli": false,
- "sonraki_tarama": "2026-12-21T18:30:00+03:00",
+ "sonraki_tarama": "2026-12-22T18:30:00+03:00",
  "uyarilar": [
   "1 hissede veri yok: DUNYH"
  ]
