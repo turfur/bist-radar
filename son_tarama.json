@@ -1,14 +1,14 @@
 {
- "son_guncelleme": "2026-12-21T22:47:12+03:00",
+ "son_guncelleme": "2026-12-21T22:50:02+03:00",
  "bar": "2026-12-21",
  "evren": 622,
- "veri_gelen": 621,
- "eksik": 1,
+ "veri_gelen": 609,
+ "eksik": 13,
  "eski_bar": 0,
  "aykiri_getiri": 0,
- "yukari": 272,
- "asagi": 318,
- "yatay": 31,
+ "yukari": 270,
+ "asagi": 309,
+ "yatay": 30,
  "tavan": 27,
  "tavan_isimler": [
   "ADEL",
@@ -43,20 +43,20 @@
  "model_top3": [
   {
    "kod": "MANAS",
-   "p": 0.0939
+   "p": 0.0916
   },
   {
    "kod": "SKYLP",
-   "p": 0.0895
+   "p": 0.0873
   },
   {
    "kod": "ANELE",
-   "p": 0.0849
+   "p": 0.0825
   }
  ],
  "canli": false,
  "sonraki_tarama": "2026-12-22T18:30:00+03:00",
  "uyarilar": [
-  "1 hissede veri yok: DUNYH"
+  "13 hissede veri yok: AGYO, ALKLC, CEMTS, DUNYH, FLAP, GOODY"
  ]
 }
