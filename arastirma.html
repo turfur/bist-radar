@@ -86,7 +86,7 @@ a{color:#F3BA2F}
 <tr><td><b>18.12 Cuma</b></td><td>10:30</td><td>Veri denetimi (<code>ham_4y</code> + son 15 gün), momentum baz testi</td><td>İlk sonuç + işlem CSV'si</td><td><span class="chip ok">Tamamlandı</span></td></tr>
 <tr><td><b>21.12 Pazartesi</b></td><td>10:30</td><td>Momentum sağlamlık: maliyet, yıl, en iyi 5, parametre komşuları, gap filtresi, portföy → PASS/FAIL</td><td>Karar notu</td><td><span class="chip ok">Tamamlandı</span></td></tr>
 <tr><td><b>22.12 Salı</b></td><td>10:30</td><td>Aşırı satım dönüşü baz testi</td><td>İlk sonuç + işlem CSV'si</td><td><span class="chip ok">Tamamlandı</span></td></tr>
-<tr><td><b>23.12 Çarşamba</b></td><td>10:30</td><td>Oversold sağlamlık + iki hattın karşılaştırması; KAP fizibilitesi</td><td>Karşılaştırma + PASS/FAIL</td><td><span class="chip wait">Planlandı</span></td></tr>
+<tr><td><b>23.12 Çarşamba</b></td><td>10:30</td><td>Oversold sağlamlık + iki hattın karşılaştırması; KAP fizibilitesi</td><td>Karşılaştırma + PASS/FAIL</td><td><span class="chip ok">Tamamlandı</span></td></tr>
 <tr><td><b>24.12 Perşembe</b></td><td>16:30</td><td>Go/no-go karar notu (<code>_16ARALIK_KARAR.md</code> eki)</td><td>PASS varsa kâğıt protokolü; yoksa kapatma</td><td><span class="chip wait">Planlandı</span></td></tr>
 <tr><td><b>25.12 Cuma</b></td><td>16:30</td><td>Tampon/eksik kontrolü, haftalık özet; yeni katman yok</td><td>Kısa kapanış raporu</td><td><span class="chip wait">Planlandı</span></td></tr>
 </table>
@@ -99,7 +99,9 @@ a{color:#F3BA2F}
 <li><b>Hat 1 — Likit momentum BAZ testi (18.12): FAIL.</b> n=4.680 işlem, net ortalama <b>−%0,41/işlem</b>, gün-kümeli %95 GA <b>[−%0,62; −%0,20]</b>, isabet %31,1; 0/4 yıl pozitif. Dosyalar: <code>_arastirma_momentum_sonuc.json</code>, <code>_arastirma_momentum_islemler.csv</code>.</li>
 <li><b>Hat 1 sağlamlık (21.12):</b> zirve 15/30g, hacim 1,2x/2,0x, likidite 50M/200M, gap filtresi kapalı, maliyet %0,2/%0,6 varyantlarının <b>hiçbiri pozitif değil</b> (aralık −%0,21 ile −%0,61). Hat 1 kapanıyor; nihai go/no-go 24.12'de resmileşecek. Dosya: <code>_arastirma_momentum_saglamlik.json</code>.</li>
 <li><b>Hat 2 — Aşırı satım dönüşü BAZ testi (22.12): FAIL.</b> n=242 işlem, net ortalama <b>−%0,11/işlem</b>, gün-kümeli %95 GA <b>[−%0,85; +%0,63]</b> (sıfırı kapsıyor), isabet %30,2; yıllar 2/4 pozitif ama 2025/2026 negatif, en iyi 5 çıkarılınca −%0,39. Kabul kriterleri karşılanmıyor; sağlamlık 23.12'de, nihai karar 24.12 go/no-go'da. Dosyalar: <code>_arastirma_oversold_sonuc.json</code>, <code>_arastirma_oversold_islemler.csv</code>.</li>
-<li><b>Kâğıt/RADARDA durumu (21.12):</b> açık veya bekleyen kâğıt pozisyon yok; 21.12 RADARDA listesi boş.</li>
+<li><b>Hat 2 sağlamlık + karşılaştırma (23.12): FAIL.</b> 10 varyantın (maliyet, RSI 25/35, hacim 1,2x/2,0x, likidite 50M/200M, gap kapalı) <b>hiçbirinin</b> %95 GA'sı sıfırın üstünde değil; portföy (en fazla 5 eşzamanlı) −%4,51, azami drawdown −%25,21. Hat 1 (GA tamamen negatif) ve Hat 2 (GA sıfırı kapsıyor) karşılaştırıldığında <b>ikisi de kabul kriterlerini geçmedi</b>. Dosyalar: <code>_arastirma_oversold_robustluk.json</code>, <code>_arastirma_oversold_robustluk.md</code>.</li>
+<li><b>KAP katalizörü (23.12): veri yok.</b> Resmî API üretim erişimi MKK sözleşmesi + anahtar + kayıtlı IP ister; test verisi güvenilir değildir; kamuya açık uç toplu indirmeye uygun değildir. Uydurma veri kullanılmaz.</li>
+<li><b>Kâğıt/RADARDA durumu (23.12):</b> OZYSR kâğıt pozisyonu açık (giriş 16,40, RV 3,50); TDGYO teyit yok (RV 0,43) ile iptal.</li>
 </ul>
 </div>
 
