@@ -1,47 +1,51 @@
 {
- "son_guncelleme": "2026-12-24T10:06:48+03:00",
- "bar": "2026-12-23",
+ "son_guncelleme": "2026-12-24T10:17:23+03:00",
+ "bar": "2026-12-24",
  "evren": 622,
  "veri_gelen": 621,
  "eksik": 1,
  "eski_bar": 0,
- "aykiri_getiri": 0,
- "yukari": 193,
- "asagi": 426,
- "yatay": 2,
- "tavan": 12,
+ "aykiri_getiri": 2,
+ "yukari": 236,
+ "asagi": 351,
+ "yatay": 34,
+ "tavan": 15,
  "tavan_isimler": [
   "ADEL",
   "ANGEN",
   "ATSYH",
   "CUSAN",
   "DGNMO",
+  "IMASM",
+  "ISCTR",
   "ISSEN",
   "KARTN",
   "OTTO",
   "POLHO",
   "RAYSG",
   "RTALB",
+  "SEKUR",
   "SVGYO"
  ],
  "radarda": [],
  "model_top3": [
   {
+   "kod": "KARTN",
+   "p": 0.1131
+  },
+  {
    "kod": "DGNMO",
-   "p": 0.1067
+   "p": 0.1129
   },
   {
    "kod": "RTALB",
-   "p": 0.1061
-  },
-  {
-   "kod": "POLHO",
-   "p": 0.0997
+   "p": 0.1108
   }
  ],
  "canli": false,
  "sonraki_tarama": "2026-12-24T18:30:00+03:00",
  "uyarilar": [
-  "1 hissede veri yok: DUNYH"
+  "1 hissede veri yok: DUNYH",
+  "2 hissede |getiri| > %20 (split/veri kontrolu): ATSYH +20.3, RTALB +20.6"
  ]
 }
