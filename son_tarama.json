@@ -1,14 +1,14 @@
 {
- "son_guncelleme": "2026-12-23T18:54:28+03:00",
+ "son_guncelleme": "2026-12-24T10:06:48+03:00",
  "bar": "2026-12-23",
  "evren": 622,
  "veri_gelen": 621,
  "eksik": 1,
  "eski_bar": 0,
  "aykiri_getiri": 0,
- "yukari": 183,
- "asagi": 412,
- "yatay": 26,
+ "yukari": 193,
+ "asagi": 426,
+ "yatay": 2,
  "tavan": 12,
  "tavan_isimler": [
   "ADEL",
@@ -28,15 +28,15 @@
  "model_top3": [
   {
    "kod": "DGNMO",
-   "p": 0.1059
+   "p": 0.1067
   },
   {
    "kod": "RTALB",
-   "p": 0.1052
+   "p": 0.1061
   },
   {
    "kod": "POLHO",
-   "p": 0.099
+   "p": 0.0997
   }
  ],
  "canli": false,
