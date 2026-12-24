@@ -1,51 +1,70 @@
 {
- "son_guncelleme": "2026-12-24T10:17:23+03:00",
+ "son_guncelleme": "2026-12-24T21:19:48+03:00",
  "bar": "2026-12-24",
  "evren": 622,
  "veri_gelen": 621,
  "eksik": 1,
  "eski_bar": 0,
- "aykiri_getiri": 2,
- "yukari": 236,
- "asagi": 351,
- "yatay": 34,
- "tavan": 15,
+ "aykiri_getiri": 0,
+ "yukari": 554,
+ "asagi": 55,
+ "yatay": 12,
+ "tavan": 35,
  "tavan_isimler": [
-  "ADEL",
   "ANGEN",
-  "ATSYH",
-  "CUSAN",
+  "BALSU",
+  "BEGYO",
+  "CEMZY",
+  "CRFSA",
+  "CVKMD",
   "DGNMO",
-  "IMASM",
-  "ISCTR",
+  "DMRGD",
+  "DOGUB",
+  "ECILC",
+  "ECZYT",
+  "FZLGY",
+  "GENIL",
+  "GLRYH",
+  "GRTHO",
+  "GUNDG",
   "ISSEN",
+  "IZINV",
   "KARTN",
-  "OTTO",
-  "POLHO",
-  "RAYSG",
+  "KRDMB",
+  "KTLEV",
+  "LKMNH",
+  "NETGL",
+  "OBASE",
+  "ODINE",
+  "ONCSM",
+  "RNPOL",
   "RTALB",
-  "SEKUR",
-  "SVGYO"
+  "SELEC",
+  "SERNT",
+  "SEYKM",
+  "SUNTK",
+  "TGSAS",
+  "TRILC",
+  "VEYAS"
  ],
  "radarda": [],
  "model_top3": [
   {
-   "kod": "KARTN",
-   "p": 0.1131
-  },
-  {
    "kod": "DGNMO",
-   "p": 0.1129
+   "p": 0.125
   },
   {
-   "kod": "RTALB",
-   "p": 0.1108
+   "kod": "KARTN",
+   "p": 0.1165
+  },
+  {
+   "kod": "ANGEN",
+   "p": 0.1126
   }
  ],
  "canli": false,
- "sonraki_tarama": "2026-12-24T18:30:00+03:00",
+ "sonraki_tarama": "2026-12-25T18:30:00+03:00",
  "uyarilar": [
-  "1 hissede veri yok: DUNYH",
-  "2 hissede |getiri| > %20 (split/veri kontrolu): ATSYH +20.3, RTALB +20.6"
+  "1 hissede veri yok: DUNYH"
  ]
 }
