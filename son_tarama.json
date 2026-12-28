@@ -1,53 +1,54 @@
 {
- "son_guncelleme": "2026-12-28T00:10:09+03:00",
- "bar": "2026-12-25",
+ "son_guncelleme": "2026-12-28T13:24:16+03:00",
+ "bar": "2026-12-28",
  "evren": 622,
- "veri_gelen": 622,
- "eksik": 0,
+ "veri_gelen": 621,
+ "eksik": 1,
  "eski_bar": 0,
  "aykiri_getiri": 0,
- "yukari": 295,
- "asagi": 281,
- "yatay": 46,
- "tavan": 16,
+ "yukari": 281,
+ "asagi": 295,
+ "yatay": 45,
+ "tavan": 15,
  "tavan_isimler": [
-  "ANGEN",
-  "EGEPO",
+  "ASTOR",
+  "BEGYO",
+  "BJKAS",
+  "DGNMO",
   "ESCAR",
-  "GENIL",
+  "FENER",
   "GLRYH",
-  "GUNDG",
-  "INTET",
-  "KCAER",
-  "LKMNH",
-  "MEDTR",
-  "ODINE",
+  "KARTN",
+  "NETAS",
   "ONCSM",
   "RTALB",
   "SEYKM",
-  "SMART",
-  "ZRGYO"
+  "TEHOL",
+  "TRILC",
+  "YESIL"
  ],
  "radarda": [
-  "ECILC",
-  "ISSEN",
-  "TRILC"
+  "ANGEN",
+  "LKMNH",
+  "MEDTR"
  ],
  "model_top3": [
   {
+   "kod": "RTALB",
+   "p": 0.1123
+  },
+  {
    "kod": "SEYKM",
-   "p": 0.1182
+   "p": 0.097
   },
   {
-   "kod": "ANGEN",
-   "p": 0.1114
-  },
-  {
-   "kod": "SMART",
-   "p": 0.1103
+   "kod": "ESCAR",
+   "p": 0.0963
   }
  ],
  "canli": false,
  "sonraki_tarama": "2026-12-28T18:30:00+03:00",
- "uyarilar": []
+ "uyarilar": [
+  "1 hissede veri yok: DUNYH"
+ ]
 }
