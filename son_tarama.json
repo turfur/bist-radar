@@ -1,53 +1,54 @@
 {
- "son_guncelleme": "2026-12-28T13:24:16+03:00",
+ "son_guncelleme": "2026-12-28T18:40:37+03:00",
  "bar": "2026-12-28",
  "evren": 622,
  "veri_gelen": 621,
  "eksik": 1,
  "eski_bar": 0,
  "aykiri_getiri": 0,
- "yukari": 281,
- "asagi": 295,
- "yatay": 45,
- "tavan": 15,
+ "yukari": 161,
+ "asagi": 441,
+ "yatay": 19,
+ "tavan": 18,
  "tavan_isimler": [
   "ASTOR",
   "BEGYO",
   "BJKAS",
   "DGNMO",
+  "EDATA",
+  "EFOR",
   "ESCAR",
   "FENER",
-  "GLRYH",
   "KARTN",
+  "MANAS",
   "NETAS",
-  "ONCSM",
   "RTALB",
   "SEYKM",
   "TEHOL",
+  "TKNKA",
   "TRILC",
-  "YESIL"
+  "YESIL",
+  "YYAPI"
  ],
  "radarda": [
-  "ANGEN",
-  "LKMNH",
-  "MEDTR"
+  "GLRYH"
  ],
  "model_top3": [
   {
    "kod": "RTALB",
-   "p": 0.1123
+   "p": 0.0955
   },
   {
    "kod": "SEYKM",
-   "p": 0.097
+   "p": 0.0943
   },
   {
-   "kod": "ESCAR",
-   "p": 0.0963
+   "kod": "MANAS",
+   "p": 0.0914
   }
  ],
  "canli": false,
- "sonraki_tarama": "2026-12-28T18:30:00+03:00",
+ "sonraki_tarama": "2026-12-29T18:30:00+03:00",
  "uyarilar": [
   "1 hissede veri yok: DUNYH"
  ]
