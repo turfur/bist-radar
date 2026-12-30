@@ -1,60 +1,74 @@
 {
- "son_guncelleme": "2026-12-29T21:19:05+03:00",
- "bar": "2026-12-29",
+ "son_guncelleme": "2026-12-30T18:41:57+03:00",
+ "bar": "2026-12-30",
  "evren": 622,
- "veri_gelen": 620,
- "eksik": 2,
+ "veri_gelen": 621,
+ "eksik": 1,
  "eski_bar": 0,
  "aykiri_getiri": 0,
- "yukari": 515,
- "asagi": 86,
- "yatay": 19,
- "tavan": 22,
+ "yukari": 541,
+ "asagi": 63,
+ "yatay": 17,
+ "tavan": 36,
  "tavan_isimler": [
-  "A1CAP",
   "AHSGY",
   "ALFAS",
-  "BIGEN",
-  "BULGS",
-  "CITAS",
+  "ANGEN",
+  "BRKVY",
+  "BTCIM",
+  "CEMZY",
   "CRDFA",
-  "DZGYO",
+  "DERHL",
+  "EGEPO",
+  "ESCAR",
+  "FZLGY",
+  "GLBMD",
   "GLRYH",
+  "GUNDG",
+  "HEDEF",
+  "INTEK",
   "ISSEN",
-  "KARTN",
-  "LINK",
+  "ISVEA",
+  "KAPLM",
+  "KAREL",
+  "KLRHO",
+  "KTLEV",
+  "LKMNH",
   "LYDHO",
+  "MEDTR",
+  "MERKO",
+  "ODINE",
   "ONCSM",
-  "ONRYT",
+  "OYYAT",
+  "REEDR",
   "RTALB",
-  "RYGYO",
-  "SARAE",
   "SEKUR",
-  "SKBNK",
+  "SMRTG",
   "UFUK",
-  "VRGYO"
+  "YESIL",
+  "YYAPI"
  ],
  "radarda": [
-  "BJKAS",
-  "SEYKM"
+  "ISMEN",
+  "SKBNK"
  ],
  "model_top3": [
   {
-   "kod": "KARTN",
-   "p": 0.1305
+   "kod": "LYDHO",
+   "p": 0.1361
+  },
+  {
+   "kod": "UFUK",
+   "p": 0.1345
   },
   {
    "kod": "RTALB",
-   "p": 0.1053
-  },
-  {
-   "kod": "SEKUR",
-   "p": 0.0938
+   "p": 0.132
   }
  ],
  "canli": false,
- "sonraki_tarama": "2026-12-30T18:30:00+03:00",
+ "sonraki_tarama": "2026-12-31T18:30:00+03:00",
  "uyarilar": [
-  "2 hissede veri yok: DUNYH, GRSEL"
+  "1 hissede veri yok: DUNYH"
  ]
 }
