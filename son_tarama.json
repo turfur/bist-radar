@@ -1,73 +1,70 @@
 {
- "son_guncelleme": "2026-12-30T18:41:57+03:00",
- "bar": "2026-12-30",
+ "son_guncelleme": "2026-12-31T21:03:18+03:00",
+ "bar": "2026-12-31",
  "evren": 622,
  "veri_gelen": 621,
  "eksik": 1,
  "eski_bar": 0,
  "aykiri_getiri": 0,
- "yukari": 541,
- "asagi": 63,
+ "yukari": 534,
+ "asagi": 70,
  "yatay": 17,
- "tavan": 36,
+ "tavan": 32,
  "tavan_isimler": [
-  "AHSGY",
-  "ALFAS",
+  "ALKA",
   "ANGEN",
-  "BRKVY",
-  "BTCIM",
-  "CEMZY",
+  "BALAT",
+  "BANVT",
+  "BEGYO",
+  "BJKAS",
+  "BORLS",
+  "BULGS",
   "CRDFA",
-  "DERHL",
-  "EGEPO",
   "ESCAR",
+  "EUYO",
   "FZLGY",
-  "GLBMD",
   "GLRYH",
   "GUNDG",
-  "HEDEF",
   "INTEK",
+  "ISMEN",
   "ISSEN",
-  "ISVEA",
-  "KAPLM",
   "KAREL",
-  "KLRHO",
-  "KTLEV",
-  "LKMNH",
+  "KERVN",
+  "KUYAS",
+  "LXGYO",
   "LYDHO",
-  "MEDTR",
-  "MERKO",
-  "ODINE",
+  "MMCAS",
   "ONCSM",
-  "OYYAT",
-  "REEDR",
+  "PEKGY",
+  "PENTA",
+  "RAYSG",
   "RTALB",
-  "SEKUR",
-  "SMRTG",
-  "UFUK",
-  "YESIL",
-  "YYAPI"
+  "SARKY",
+  "TDGYO",
+  "VRGYO",
+  "YAYLA"
  ],
  "radarda": [
-  "ISMEN",
-  "SKBNK"
+  "DERHL",
+  "MEDTR",
+  "UFUK"
  ],
  "model_top3": [
   {
    "kod": "LYDHO",
-   "p": 0.1361
-  },
-  {
-   "kod": "UFUK",
-   "p": 0.1345
+   "p": 0.1329
   },
   {
    "kod": "RTALB",
-   "p": 0.132
+   "p": 0.1255
+  },
+  {
+   "kod": "GUNDG",
+   "p": 0.1152
   }
  ],
  "canli": false,
- "sonraki_tarama": "2026-12-31T18:30:00+03:00",
+ "sonraki_tarama": "2027-01-01T18:30:00+03:00",
  "uyarilar": [
   "1 hissede veri yok: DUNYH"
  ]
