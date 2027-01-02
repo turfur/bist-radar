@@ -1,14 +1,14 @@
 {
- "son_guncelleme": "2026-12-31T21:03:18+03:00",
+ "son_guncelleme": "2027-01-02T11:57:28+03:00",
  "bar": "2026-12-31",
  "evren": 622,
- "veri_gelen": 621,
- "eksik": 1,
+ "veri_gelen": 622,
+ "eksik": 0,
  "eski_bar": 0,
  "aykiri_getiri": 0,
  "yukari": 534,
- "asagi": 70,
- "yatay": 17,
+ "asagi": 67,
+ "yatay": 21,
  "tavan": 32,
  "tavan_isimler": [
   "ALKA",
@@ -52,20 +52,18 @@
  "model_top3": [
   {
    "kod": "LYDHO",
-   "p": 0.1329
+   "p": 0.1326
   },
   {
    "kod": "RTALB",
-   "p": 0.1255
+   "p": 0.1252
   },
   {
    "kod": "GUNDG",
-   "p": 0.1152
+   "p": 0.115
   }
  ],
  "canli": false,
- "sonraki_tarama": "2027-01-01T18:30:00+03:00",
- "uyarilar": [
-  "1 hissede veri yok: DUNYH"
- ]
+ "sonraki_tarama": "2027-01-04T18:30:00+03:00",
+ "uyarilar": []
 }
